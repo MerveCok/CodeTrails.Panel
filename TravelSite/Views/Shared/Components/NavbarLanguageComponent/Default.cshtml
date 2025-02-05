@@ -1,0 +1,30 @@
+﻿@using MerApp.Entities.Models;
+
+@model List<LanguageModel>
+@{
+    var activeLanguage = (LanguageModel)ViewBag.ActiveLanguage;
+}
+@*<li class="menu-language">
+
+</li>*@
+@* <div class="dropdown language-dropdown">
+    <a href="/" class="dropdown-toggle" data-toggle="dropdown" aria-label="header language" title="@activeLanguage.LanguageTitle"><img src="@activeLanguage.ImagePath" width="20" height="20" alt="language image" />@activeLanguage.LanguageTitle</a>
+    <div class="dropdown-menu" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 18px, 0px);">
+        @foreach (var item in Model)
+        {
+            <a href="@item.Path" title="@item.LanguageTitle">
+                <img data-src="@item.ImagePath" class="lazy" width="20" height="20" alt="@item.LanguageTitle" />@item.LanguageTitle
+            </a>
+
+        }
+    </div>
+</div>
+ *@
+
+<a href="@activeLanguage.Path" title="@activeLanguage.LanguageTitle"><img src="@activeLanguage.ImagePath" width="20" height="20" alt="language image" />    @activeLanguage.LanguageTitle</a>
+<ul style="width:150px !important">
+    @foreach (var item in Model)
+    {
+        <li><a href="@item.Path" title="@item.LanguageTitle"><img src="@item.ImagePath" class="lazy" width="20" height="20" alt="@item.LanguageTitle" />    @item.LanguageTitle</a></li>
+    }
+</ul>

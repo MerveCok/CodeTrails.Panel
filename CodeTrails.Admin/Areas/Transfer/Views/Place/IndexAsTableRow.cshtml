@@ -1,0 +1,53 @@
+﻿@using CodeTrails.Admin
+@using CodeTrails.Entities.Enums
+@model IEnumerable<CodeTrails.Entities.Models.PlacesModel>
+
+@{
+    int deepLevel = 0;
+    int? mainPlaceId = null;
+    if (ViewData["MainPlaceId"] != null)
+    {
+        mainPlaceId = Convert.ToInt32(ViewData["MainPlaceId"]);
+    }
+    if (ViewData["DeepLevel"] != null)
+    {
+        deepLevel = Convert.ToInt32(ViewData["DeepLevel"]);
+    }
+}
+
+@if (Model.Any(x => x.MainPlaceId == mainPlaceId))
+{
+    foreach (var item in Model.Where(x => x.MainPlaceId == mainPlaceId))
+    {
+        <tr>
+            <td>
+                <span class="badge badge-lg @(item.IsPopular ? "badge-light-success": "badge-light-danger")">@(item.IsPopular ? _localizationService.Get("Popular") : _localizationService.Get("Not"))</span>
+            </td>
+            <td>
+                <span style="padding-left: @(deepLevel * 30)px">  @item.PlaceName</span>
+            </td>
+            <td>
+                @item.SeoTypeName
+            </td>
+            <td>
+                @foreach (var trns in item.TranslationArr)
+                {
+                    <a class="btn btn-@(trns.Value ? "success" : "danger")" role="button" href="@Routes.Transfer.PlaceUpdate?placeId=@item.PlaceId&languageId=@trns.Key">
+                        @(((Dictionary<int, string>)ViewData["LanguageCodes"]).GetValueOrDefault(trns.Key))
+                    </a>
+                }
+            </td>
+            <td>
+                <a asp-area="Cms" asp-controller="Image" asp-action="Index" asp-route-imageKindId="@ImageKindType.Place.GetHashCode()" asp-route-moduleContentId="@item.PlaceId" class="btn btn-primary" role="button">
+                    <i class="fa-regular fa-images"></i>Images
+                </a>
+                <a class="btn btn-danger delete-button" href="@Routes.Transfer.PlaceDelete?id=@item.PlaceId"><i class="fa-solid fa-trash fs-2"></i> Delete</a>
+            </td>
+        </tr>
+
+        ViewData["MainPlaceId"] = item.PlaceId;
+        ViewData["DeepLevel"] = deepLevel+1;
+        await Html.RenderPartialAsync("IndexAsTableRow", Model, ViewData);
+
+    }
+}

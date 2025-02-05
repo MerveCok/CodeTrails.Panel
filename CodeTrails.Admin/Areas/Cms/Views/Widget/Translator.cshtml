@@ -1,0 +1,162 @@
+﻿@model CodeTrails.Entities.WidgetTranslation
+
+@{
+    ViewBag.PageTitleMain = "Widgets";
+    ViewBag.PageTitleSmall = "Translator";
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Page title-->
+            <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PageTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PageTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PageTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
+            </div>
+            <!--end::Page title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" asp-controller="Widget" asp-action="Translator">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                            @Html.HiddenFor(model => model.WidgetTranslationId)
+                            @Html.HiddenFor(model => model.LanguageId)
+                            @Html.HiddenFor(model => model.WidgetId)
+                            @Html.HiddenFor(model => model.Widget.WidgetId)
+
+                            <div class="fv-row mb-7">
+                                <!--begin::Label-->
+                                @Html.LabelFor(model => model.Widget.WidgetKey, "WidgetKey", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                <span class="ms-1" data-bs-toggle="tooltip" title="Enter the contact's city of residence (optional).">
+                                    <i class="ki-duotone ki-information fs-7"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                                </span>
+                                <!--end::Label-->
+                                <!--begin::Input-->
+                                @Html.EditorFor(model => model.Widget.WidgetKey, new { htmlAttributes = new { @class = "form-control",@required=true } })
+                                @Html.ValidationMessageFor(model => model.Widget.WidgetKey, "", new { @class = "text-danger" })
+                                <!--end::Input-->
+                            </div>
+                            <div class="fv-row mb-7">
+                                <!--begin::Label-->
+                                @Html.LabelFor(model => model.LanguageId, "Language", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                <!--end::Label-->
+                                <!--begin::Input-->
+                                @Html.DropDownList("LanguageId", null, htmlAttributes: new { @class = "form-control" , @disabled=true })
+                                @Html.ValidationMessageFor(model => model.LanguageId, "", new { @class = "text-danger" })
+                                <!--end::Input-->
+                            </div>
+                            <div class="fv-row mb-7">
+                                <!--begin::Label-->
+                                @Html.LabelFor(model => model.Title, "Title", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                <!--end::Label-->
+                                <!--begin::Input-->
+                                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                                <!--end::Input-->
+                            </div>
+                            <div class="fv-row mb-7">
+                                <!--begin::Label-->
+                                @Html.LabelFor(model => model.WidgetContent, "Content", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                <!--end::Label-->
+                                <!--begin::Input-->
+                                @Html.TextAreaFor(model => model.WidgetContent, new { @class = "summernote form-control", rows = "20" })
+                                @Html.ValidationMessageFor(model => model.WidgetContent, "", new { @class = "text-danger" })
+                                <!--end::Input-->
+                            </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts{
+    <script>
+        $('.summernote').summernote({
+            tabsize: 2,
+            height: 120,
+            airMode: false,
+            lang: 'tr-TR',
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['height', ['height']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['codeview']]
+            ],
+            image: [
+                ['image', ['resizeFull', 'resizeHalf', 'resizeQuarter', 'resizeNone']],
+                ['float', ['floatLeft', 'floatRight', 'floatNone']],
+                ['remove', ['removeMedia']]
+            ],
+            table: [
+                ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+                ['delete', ['deleteRow', 'deleteCol', 'deleteTable']],
+            ],
+        });
+        $('#summernote').summernote('undo');
+        $('#summernote').summernote('redo');
+        $('#summernote').summernote('enable');
+    </script>
+    }
+
+@section PageLevelPlugins{
+
+    }

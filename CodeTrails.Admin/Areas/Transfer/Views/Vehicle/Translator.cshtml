@@ -1,0 +1,165 @@
+﻿@using CodeTrails.Admin
+@model CodeTrails.Entities.TransferEntities.VehicleTranslation
+
+@{
+    ViewBag.PlaceTitleMain = "Vehicle";
+    ViewBag.PlaceTitleSmall = "Translator";
+    ViewBag.Title = ViewBag.PlaceTitleSmall + " " + ViewBag.PlaceTitleMain;
+}
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Place title-->
+            <div class="Place-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="Place-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PlaceTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PlaceTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PlaceTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
+            </div>
+            <!--end::Place title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" href="@Routes.Transfer.VehicleUpdate">
+                            <!-- BEGIN FORM-->
+                            @Html.AntiForgeryToken()
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(model => model.VehicleTranslationId)
+                            @Html.HiddenFor(model => model.VehicleId)
+                            @Html.HiddenFor(model => model.Vehicle.VehicleId)
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.LanguageId, _localizationService.Get("Language"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.DropDownList("LanguageId", null, htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.LanguageId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Vehicle.MinPerson, _localizationService.Get("MinPerson"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Vehicle.MinPerson, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Vehicle.MinPerson, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Vehicle.MaxPerson, _localizationService.Get("MaxPerson"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Vehicle.MaxPerson, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Vehicle.MaxPerson, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Vehicle.SuitcaseCapacity, _localizationService.Get("SuitcaseCapacity"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Vehicle.SuitcaseCapacity, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Vehicle.SuitcaseCapacity, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="fv-row mb-3">
+                                <div class="checkbox-list">
+                                    <div class="checkbox-item">
+                                        @Html.CheckBoxFor(model => model.Vehicle.IsActive)
+                                        @Html.LabelFor(model => model.Vehicle.IsActive, _localizationService.Get("IsActive"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                        @Html.ValidationMessageFor(model => model.Vehicle.IsActive, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Name, _localizationService.Get("Name"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Description, _localizationService.Get("Description"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.TextAreaFor(model => model.Description, new { @class = "summernote form-control" })
+                                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                            </div>
+         
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts {
+    <script type="text/javascript">
+        $('.summernote').summernote({
+            tabsize: 2,
+            height: 120,
+            airMode: false,
+            lang: 'tr-TR',
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['height', ['height']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['codeview']]
+            ],
+            image: [
+                ['image', ['resizeFull', 'resizeHalf', 'resizeQuarter', 'resizeNone']],
+                ['float', ['floatLeft', 'floatRight', 'floatNone']],
+                ['remove', ['removeMedia']]
+            ],
+            table: [
+                ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+                ['delete', ['deleteRow', 'deleteCol', 'deleteTable']],
+            ],
+        });
+        $('#summernote').summernote('undo');
+        $('#summernote').summernote('redo');
+        $('#summernote').summernote('enable');
+
+    </script>
+}
+
+@section PageLevelPlugins {
+
+}

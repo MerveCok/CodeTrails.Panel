@@ -1,0 +1,92 @@
+﻿@model CodeTrails.Entities.ImageKind
+
+@{
+    ViewBag.PageTitleMain = "ImageKind";
+    ViewBag.PageTitleSmall = "Detail";
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>ImageKind</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.ImageKindName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ImageKindName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ModuleId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ModuleId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PathFolder)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PathFolder)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ImageWidth)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ImageWidth)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ImageHeight)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ImageHeight)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ThumbWidth)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ThumbWidth)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ThumbHeight)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ThumbHeight)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ModelName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ModelName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ImageKindId }) |
+    @Html.ActionLink("BackToList", "Index")
+</p>

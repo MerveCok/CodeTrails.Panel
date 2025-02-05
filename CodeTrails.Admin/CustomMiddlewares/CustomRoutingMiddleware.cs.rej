@@ -1,0 +1,9 @@
+diff a/src/MerAppAdmin/CustomMiddlewares/CustomRoutingMiddleware.cs b/src/MerAppAdmin/CustomMiddlewares/CustomRoutingMiddleware.cs	(rejected hunks)
+@@ -1,4 +0,6 @@
+-﻿using Bidy.Entities;
++﻿using Bidy.Core.Models.SharedEntities;
++using Bidy.Entities;
++using DocumentFormat.OpenXml.InkML;
+ using Microsoft.AspNetCore.Http;
+ using Microsoft.EntityFrameworkCore;
+ using System.Linq;

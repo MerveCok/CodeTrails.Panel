@@ -1,0 +1,447 @@
+﻿<!--begin:Menu item-->
+<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+    <!--begin:Menu link-->
+    <span class="menu-link">
+        <span class="menu-icon">
+            <!--begin::Svg Icon | path: icons/duotune/communication/com005.svg-->
+            <span class="svg-icon svg-icon-2">
+                <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 14H18V10H20C20.6 10 21 10.4 21 11V13C21 13.6 20.6 14 20 14ZM21 19V17C21 16.4 20.6 16 20 16H18V20H20C20.6 20 21 19.6 21 19ZM21 7V5C21 4.4 20.6 4 20 4H18V8H20C20.6 8 21 7.6 21 7Z" fill="currentColor"></path>
+                    <path opacity="0.3" d="M17 22H3C2.4 22 2 21.6 2 21V3C2 2.4 2.4 2 3 2H17C17.6 2 18 2.4 18 3V21C18 21.6 17.6 22 17 22ZM10 7C8.9 7 8 7.9 8 9C8 10.1 8.9 11 10 11C11.1 11 12 10.1 12 9C12 7.9 11.1 7 10 7ZM13.3 16C14 16 14.5 15.3 14.3 14.7C13.7 13.2 12 12 10.1 12C8.10001 12 6.49999 13.1 5.89999 14.7C5.59999 15.3 6.19999 16 7.39999 16H13.3Z" fill="currentColor"></path>
+                </svg>
+            </span>
+            <!--end::Svg Icon-->
+        </span>
+        <span class="menu-title">CMS</span>
+        <span class="menu-arrow"></span>
+    </span>
+    <!--end:Menu link-->
+    <!--begin:Menu sub-->
+    <div class="menu-sub menu-sub-accordion">
+        @if (ConfigurationSettings.Display_MENU_Page)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Page" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Pages")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_CustomerReview)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="CustomerReview" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Customer ReviewsMenu")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_RecentWork)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="RecentWork" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Recent Works")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Service)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="AllServices" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Services")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_MenuCategory)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="MenuCategory" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Restaurant Menu Items")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Faq)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="FaqCategory" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Faq Categories")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Faq)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Faq" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Faqs")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Widget)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Widget" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Widgets")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Reference)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="References" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("References")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Announcement)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Announcement" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Announcements")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_ImageKind)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="ImageKind" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Images")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_BlogArticle)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="BlogCategory" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">  @_localizationService.Get("Blog Category")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_BlogArticle)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="BlogArticle" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">  @_localizationService.Get("Blog Article")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (ConfigurationSettings.Display_MENU_Seo)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Seo" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Seo")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+
+        @if (ConfigurationSettings.Display_MENU_TeamMember)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="TeamMember" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Team Members")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        @if (User.IsInRole("Administrator"))
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Setting" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Settings")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+        }
+        <!--begin:Menu item-->
+        <div class="menu-item">
+            <!--begin:Menu link-->
+            <a class="menu-link" asp-area="" asp-controller="RobotTxtManagement" asp-action="Create">
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title"> @_localizationService.Get("Robots")</span>
+            </a>
+            <!--end:Menu link-->
+        </div>
+        <!--end:Menu item-->
+        <!--begin:Menu item-->
+        <div class="menu-item">
+            <!--begin:Menu link-->
+            <a class="menu-link" asp-area="Cms" asp-controller="Campaign" asp-action="Index">
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title"> @_localizationService.Get("Coupon")</span>
+            </a>
+            <!--end:Menu link-->
+        </div>
+        <!--end:Menu item-->    
+
+    </div>
+    <!--end:Menu sub-->
+</div>
+<!--end:Menu item-->
+@* 
+<li>
+    <a href="javascript:;">
+        <i class="icon-puzzle"></i>
+        <span class="title">CMS</span>
+        <span class="arrow "></span>
+    </a>
+    <ul class="sub-menu">
+        @if (ConfigurationSettings.Display_MENU_Page)
+        {
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link" asp-area="Cms" asp-controller="Page" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title"> @_localizationService.Get("Pages")</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+
+        }
+        <li>
+            <a asp-area="Cms" asp-controller="Page" asp-action="Index">
+                <i class="icon-anchor"></i>
+                @_localizationService.Get("Pages")
+            </a>
+        </li>
+        @if (ConfigurationSettings.Display_MENU_CustomerReview)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="CustomerReview" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Customer ReviewsMenu")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_RecentWork)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="RecentWork" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Recent Works")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_Service)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="AllServices" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Services")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_MenuCategory)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="MenuCategory" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Restaurant Menu Items")
+                </a>
+            </li>
+
+        }
+        @if (ConfigurationSettings.Display_MENU_Faq)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="Faq" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Faqs")
+                </a>
+            </li>
+
+        }
+        @if (ConfigurationSettings.Display_MENU_Widget)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="Widget" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Widgets")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_Reference)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="References" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("References")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_Announcement)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="Announcement" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Announcements")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_ImageKind)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="ImageKind" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Images")
+                </a>
+            </li>
+        }
+        @if (ConfigurationSettings.Display_MENU_BlogArticle)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="BlogArticle" asp-action="Index">
+                    <i class="icon-anchor">
+                    </i>
+                    @_localizationService.Get("Blog Article")
+                </a>
+            </li>
+
+        }
+        @if (ConfigurationSettings.Display_MENU_Seo)
+        {
+            <li class="@(User.IsInRole("Administrator") ? "":"last")">
+                <a asp-area="Cms" asp-controller="Seo" asp-action="Index">
+                    <i class="icon-user"></i>
+                    <span class="title">@_localizationService.Get("Seo")</span>
+                </a>
+            </li>
+        }
+    
+        @if (ConfigurationSettings.Display_MENU_TeamMember)
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="TeamMember" asp-action="Index">
+                    <i class="icon-anchor"></i> @_localizationService.Get("Team Members")
+                </a>
+            </li>
+        }
+        @if (User.IsInRole("Administrator"))
+        {
+            <li>
+                <a asp-area="Cms" asp-controller="Setting" asp-action="Index">
+                    <i class="icon-anchor"></i>
+                    @_localizationService.Get("Settings")
+                </a>
+            </li>
+        }
+        <li>
+            <a asp-area="" asp-controller="RobotTxtManagement" asp-action="Create">
+                <i class="icon-user"></i>
+                <span class="title">@_localizationService.Get("Robots")</span>
+            </a>
+        </li>
+        <li>
+            <a asp-area="Cms" asp-controller="Campaign" asp-action="Index">
+                <i class="icon-user"></i>
+                <span class="title">@_localizationService.Get("Coupon")</span>
+            </a>
+        </li>
+        
+    </ul>
+</li> *@

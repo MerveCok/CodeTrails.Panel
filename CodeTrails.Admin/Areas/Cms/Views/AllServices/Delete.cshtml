@@ -1,0 +1,158 @@
+﻿@model List<CodeTrails.Entities.ServiceTranslation>
+
+@{
+    ViewBag.PageTitleMain = "Service";
+    ViewBag.PageTitleSmall = "Create";
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+    var languages = Model.Select(x => x.Language).Distinct().ToList();
+    var index = 1;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="fa fa-reorder"></i>@ViewBag.PageTitleSmall @Html.ActionLink("BackToList", "Index")
+                </div>
+                <div class="actions">
+                    <a href="@Url.Action("Create")" class="btn btn-default btn-sm">
+                        <i class="fa fa-pencil"></i> Add
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="col-md-3">
+                <ul class="ver-inline-menu tabbable margin-bottom-10">
+                    @foreach (var item in languages)
+                    {
+                        @if (index == 1)
+                        {
+                            <li class="active">
+                                <a data-toggle="tab" href="#tab_@(index++)"><i class="fa fa-leaf"></i> @item.LangName</a>
+                                <span class="after"></span>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <a data-toggle="tab" href="#tab_@(index++)"><i class="fa fa-leaf"></i> @item.LangName</a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+            <div class="col-md-9">
+                <div class="tab-content">
+                    @{
+                        index = 1;
+                    }
+
+                    @foreach (var language in languages)
+                    {
+                        var model = Model.Where(x => x.LanguageId == language.LanguageId).ToList();
+                        foreach (var item in model)
+                        {
+                            <div id="tab_@index" class="tab-pane @(index == 1 ? "active": "")">
+                                <div class="portlet">
+                                    <div class="portlet-title">
+                                        <div class="caption">
+                                            <i class="fa fa-gift"></i> @item.ServiceName
+                                        </div>
+                                    </div>
+                                    <div class="portlet-body form">
+                                        <table class="table table-striped table-bordered table-advance table-hover" id="IndexOf@(index++)">
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> DateCreated
+                                                    </td>
+                                                    <td> @item.Service.DateCreated</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> IsActive
+                                                    </td>
+                                                    <td> @(item.Service.IsActive ? "Aktif" : "Pasif")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> IsDeleteable
+                                                    </td>
+                                                    <td> @(item.Service.IsDeleteable ? "Aktif" : "Pasif")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> Seo_Description
+                                                    </td>
+                                                    <td> @item.Seo.Description</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> Seo_IsCustomDescription
+                                                    </td>
+                                                    <td> @(item.Seo.IsCustomDescription ? "Aktif" : "Pasif")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> Seo_IsCustomTitle
+                                                    </td>
+                                                    <td> @(item.Seo.IsCustomTitle ? "Aktif" : "Pasif")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> Seo_Keywords
+                                                    </td>
+                                                    <td> @item.Seo.Keywords</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> Seo_Path
+                                                    </td>
+                                                    <td> @item.Seo.Path</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> Seo_Title
+                                                    </td>
+                                                    <td> @item.Seo.Title</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> ServiceName
+                                                    </td>
+                                                    <td> @item.ServiceName</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> ServiceSummary
+                                                    </td>
+                                                    <td> @Html.Raw(item.ServiceSummary)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="fa fa-briefcase"></i> ServiceContent
+                                                    </td>
+                                                    <td> @Html.Raw(item.ServiceContent)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td></td>
+                                                    <td>
+                                                        <form asp-action="Delete" asp-route-id="@item.ServiceTranslationId" method="post">
+                                                            <input class="btn btn-danger btn-xs red-stripe" type="submit" value="Delete" />
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

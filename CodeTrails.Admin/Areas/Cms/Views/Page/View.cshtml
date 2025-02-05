@@ -1,0 +1,24 @@
+﻿@model CodeTrails.Entities.PageTranslation
+
+@{
+    ViewBag.PageTitleMain = Model.PageName;
+    ViewBag.PageTitleSmall = "";
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+
+<div class="row">
+    @*<div class="col-md-12">
+        <div class="portlet">
+            <div class="portlet-body">*@
+                @Html.Raw(Model.PageContent)
+            @*</div>
+        </div>
+    </div>*@
+</div>
+@section PageLevelScripts{
+
+}
+
+@section PageLevelPlugins{
+
+}

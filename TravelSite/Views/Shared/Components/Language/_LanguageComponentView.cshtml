@@ -1,0 +1,24 @@
+﻿@model List<LanguageComponentModel>
+@{ 
+    var languageId = int.Parse(Context.Items["LanguageId"].ToString());
+    var activeLanguage = Model.First(x => x.LanguageId == languageId);
+}
+
+    <div class="module widget-handle language left">
+        <ul class="menu">
+            <li class="has-dropdown">
+                <a href="#">@activeLanguage.LangName</a>
+                <ul>
+                    @{
+                        Model.Remove(activeLanguage);
+                    }
+                    @foreach (var item in Model)
+                    {
+                    <li>
+                        <a href="@item.SeoPath">@item.LangName</a>
+                    </li>
+                    }
+                </ul>
+            </li>
+        </ul>
+    </div>

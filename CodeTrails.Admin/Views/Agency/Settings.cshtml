@@ -1,0 +1,244 @@
+﻿@model CodeTrails.Entities.Agency
+
+@{
+    ViewBag.PageTitleMain = "Agency";
+    ViewBag.PageTitleSmall = "Edit";
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Page title-->
+            <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PageTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PageTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PageTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
+            </div>
+            <!--end::Page title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" asp-controller="Agency" asp-action="Settings" enctype="multipart/form-data" id="SettingsForm">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(x => x.AgencyId)
+                            <h3>AgencyLogo</h3>
+                            <div class="fv-row mb-7">
+                                @if (!string.IsNullOrEmpty(Model?.AgencyContactDetails?.AgencyLogoPath))
+                                {
+                                    <img src="@Url.Content("~/Uploads/Agencies/" + Model.AgencyContactDetails.AgencyLogoPath)" style="height:80px" class="img img-responsive">
+                                }
+                                <p></p>
+                                @Html.EditorFor(model => model.AgencyContactDetails.AgencyLogoPath, new { htmlAttributes = new { @class = "form-control disabled hidden" } })
+                                <input name="newPicture" class="pictures" onchange="MyImageFunc()" type="file" accept="image/*" />
+                                @Html.ValidationMessageFor(model => model.AgencyContactDetails.AgencyLogoPath, "", new { @class = "text-danger" })
+                                @*<p style="color:#f44336" class="information display-none">Seçmiş olduğunuz dosya boyutları, istenilen özellikte olmadığı için kabul edilmedi. Yeniden seçim yapınız.</p>
+                                <i>200px x 75px</i>*@
+                            </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <h3>BillingInformations</h3>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyBillingInformation.CompanyName, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyBillingInformation.CompanyName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyBillingInformation.CompanyName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyBillingInformation.CompanyAddress, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyBillingInformation.CompanyAddress, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyBillingInformation.CompanyAddress, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyBillingInformation.TaxOffice, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyBillingInformation.TaxOffice, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyBillingInformation.TaxOffice, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyBillingInformation.TaxNumber, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyBillingInformation.TaxNumber, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyBillingInformation.TaxNumber, "", new { @class = "text-danger" })
+                            </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <h3>ContactDetails</h3>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyContactDetails.PhoneNumber, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyContactDetails.PhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyContactDetails.PhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyContactDetails.MobilePhoneNumber, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyContactDetails.MobilePhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyContactDetails.MobilePhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyContactDetails.Email, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.AgencyContactDetails.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.AgencyContactDetails.Email, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyContactDetails.Address, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.TextAreaFor(model => model.AgencyContactDetails.Address, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.AgencyContactDetails.Address, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.AgencyContactDetails.OtherPublicDetails, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.TextAreaFor(model => model.AgencyContactDetails.OtherPublicDetails, new { @class = "summernote form-control" })
+                                @Html.ValidationMessageFor(model => model.AgencyContactDetails.OtherPublicDetails, "", new { @class = "text-danger" })
+                            </div>
+                            @if (User.IsInRole("Administrator"))
+                            {
+                                <div class="fv-row mb-7">
+                                    @Html.LabelFor(model => model.AgencyContactDetails.OtherPrivateDetails, htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                    @Html.TextAreaFor(model => model.AgencyContactDetails.OtherPrivateDetails, new { @class = "summernote form-control" })
+                                    @Html.ValidationMessageFor(model => model.AgencyContactDetails.OtherPrivateDetails, "", new { @class = "text-danger" })
+                                </div>
+                            }
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts{
+    <script type="text/javascript">
+        $('.summernote').summernote({
+            tabsize: 2,
+            height: 120,
+            airMode: false,
+            lang: 'tr-TR',
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['height', ['height']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['codeview']]
+            ],
+            image: [
+                ['image', ['resizeFull', 'resizeHalf', 'resizeQuarter', 'resizeNone']],
+                ['float', ['floatLeft', 'floatRight', 'floatNone']],
+                ['remove', ['removeMedia']]
+            ],
+            table: [
+                ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+                ['delete', ['deleteRow', 'deleteCol', 'deleteTable']],
+            ],
+        });
+        $('#summernote').summernote('undo');
+        $('#summernote').summernote('redo');
+        $('#summernote').summernote('enable');
+
+        //var reader = new FileReader();
+        //debugger;
+        ////Read the contents of Image File.
+        //reader.readAsDataURL(fileUpload.files[0]);
+        //reader.onload = function (e) {
+
+        //    //Initiate the JavaScript Image object.
+        //    var image = new Image();
+
+        //    //Set the Base64 string return from FileReader as source.
+        //    image.src = e.target.result;
+
+        //    //Validate the File Height and Width.
+        //    image.onload = function () {
+        //        var height = this.height;
+        //        var width = this.width;
+        //        if (height > 100 || width > 100) {
+        //            alert("Height and Width must not exceed 100px.");
+        //            return false;
+        //        }
+        //        alert("Uploaded image has valid Height and Width.");
+        //        return true;
+        //    };
+        //};
+        $(document).ready(function () {
+            $(".information").addClass("display-none");
+        })
+        function MyImageFunc() {
+            var fi = document.getElementsByClassName('pictures');
+            var file = fi[0].files[0];
+            readImageFile(file);
+        }
+        function readImageFile(file) {
+            var reader = new FileReader(); // CREATE AN NEW INSTANCE.
+            reader.onload = function (e) {
+                var img = new Image();
+                img.src = e.target.result;
+
+                img.onload = function () {
+                    var w = this.width;
+                    var h = this.height;
+                    if (w != 200 || h != 75) {
+                        this.width = 200px;
+                        this.height = 75px;
+                        //$(".information").removeClass("display-none");
+                        //$(".pictures").val('');
+                    }
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+}
+
+@section PageLevelPlugins{
+
+}

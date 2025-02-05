@@ -1,0 +1,195 @@
+﻿@model CodeTrails.Entities.ServiceTranslation
+
+@{
+    ViewBag.PageTitleMain = "Service";
+    ViewBag.PageTitleSmall = "Translator";
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Page title-->
+            <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PageTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PageTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PageTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
+            </div>
+            <!--end::Page title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" asp-controller="AllServices" asp-action="Translator">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(model => model.ServiceTranslationId)
+                            @Html.HiddenFor(model => model.LanguageId)
+                            @Html.HiddenFor(model => model.SeoId)
+                            @Html.HiddenFor(model => model.ServiceId)
+                            @Html.HiddenFor(model => model.Service.ServiceId)
+                            @Html.HiddenFor(model => model.Service.DateCreated)
+                            @Html.HiddenFor(model => model.Service.IsDeleteable)
+
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Service.IsActive, "IsActive", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Service.IsActive, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Service.IsActive, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.ServiceName, "ServiceName", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.ServiceName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.ServiceName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.ServiceSummary, "Summary", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.TextAreaFor(model => model.ServiceSummary, 4, 0, new { @class = "form-control summernote" })
+                                @Html.ValidationMessageFor(model => model.ServiceSummary, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.ServiceContent, "Content", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.TextAreaFor(model => model.ServiceContent, new { @class = "form-control summernote"})
+                                @Html.ValidationMessageFor(model => model.ServiceContent, "", new { @class = "text-danger" })
+                            </div>
+                            <hr />
+                            @Html.HiddenFor(x => x.Seo.SeoId)
+                            @Html.HiddenFor(x => x.Seo.SeoTypeId)
+                            @Html.HiddenFor(x => x.Seo.LanguageId)
+                            @Html.HiddenFor(x => x.Seo.TableMainId)
+                            @Html.HiddenFor(x => x.Seo.TableTranslationId)
+                            @Html.HiddenFor(x => x.Seo.IsCustomTitle)
+                            @Html.HiddenFor(x => x.Seo.IsCustomDescription)
+                            @Html.HiddenFor(x => x.Seo.Keywords)
+
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Seo.Path, "SeoPath", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Seo.Path, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Seo.Path, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Seo.Title, "SeoTitle", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Seo.Title, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Seo.Title, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-7">
+                                @Html.LabelFor(model => model.Seo.Description, "SeoDescription", htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Seo.Description, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Seo.Description, "", new { @class = "text-danger" })
+                            </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageLevelScripts{
+    <script type="text/javascript">
+        $("#ServiceName").change(function () {
+            var slug = "/" + slugify($(this).val());
+            $("#Seo_Path").val(slug);
+        });
+
+        var slugify = function (text) {
+            var trMap = {
+                'çÇ': 'c',
+                'ğĞ': 'g',
+                'şŞ': 's',
+                'üÜ': 'u',
+                'ıİ': 'i',
+                'öÖ': 'o'
+            };
+            for (var key in trMap) {
+                text = text.replace(new RegExp('[' + key + ']', 'g'), trMap[key]);
+            }
+            return text.replace(/[^-a-zA-Z0-9\s]+/ig, '') // remove non-alphanumeric chars
+                .replace(/\s/gi, "-") // convert spaces to dashes
+                .replace(/[-]+/gi, "-") // trim repeated dashes
+                .toLowerCase();
+
+        }
+        $('.summernote').summernote({
+            tabsize: 2,
+            height: 120,
+            airMode: false,
+            lang: 'tr-TR',
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['height', ['height']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['codeview']]               
+            ],
+            image: [
+                ['image', ['resizeFull', 'resizeHalf', 'resizeQuarter', 'resizeNone']],
+                ['float', ['floatLeft', 'floatRight', 'floatNone']],
+                ['remove', ['removeMedia']]
+            ],
+            table: [
+                ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+                ['delete', ['deleteRow', 'deleteCol', 'deleteTable']],
+            ],
+        });
+        $('#summernote').summernote('undo');
+        $('#summernote').summernote('redo');
+        $('#summernote').summernote('enable');
+
+    </script>
+    }
+
+@section PageLevelPlugins{
+
+    }
