@@ -6,8 +6,6 @@ namespace CodeTrails.Entities.TransferEntities
 {
     public partial class PlaceTranslation : IEntity
     {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int PlaceTranslationId { get; set; }
         public int LanguageId { get; set; } = 0;
         public int PlaceId { get; set; } = 0;

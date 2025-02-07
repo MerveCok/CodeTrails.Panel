@@ -15,8 +15,7 @@ namespace CodeTrails.Entities.TransferEntities
             SubPlaces = new HashSet<Place>();
             PlaceTranslations = new HashSet<PlaceTranslation>();
         }
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+
         public int PlaceId { get; set; } = 0;
         public bool IsActive { get; set; }
         public int? MainPlaceId { get; set; }

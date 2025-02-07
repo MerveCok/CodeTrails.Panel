@@ -260,8 +260,8 @@ namespace CodeTrails.Controllers
             //await _roleManager.CreateAsync(new ApplicationRole()
             //{
             //    Id = "9AB2C0A2-6EF7-4F4F-96D5-59DBF1846126",
-            //    Name = Roles.Supplier,
-            //    NormalizedName = Roles.Supplier.ToLower(),
+            //    Name = Roles.Agency,
+            //    NormalizedName = Roles.Agency.ToLower(),
             //    ConcurrencyStamp = Guid.NewGuid().ToString()
             //});
 

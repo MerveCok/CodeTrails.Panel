@@ -16,27 +16,27 @@ namespace CodeTrails.Entities.ReservationEntities
 
 
         [StringLength(50, MinimumLength = 3)]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
 
         [StringLength(50, MinimumLength = 3)]
-        public string Surname { get; set; }
+        public string? Surname { get; set; }
 
         //[Required]
         [Phone]
         [StringLength(15, MinimumLength = 10)]
-        public string Phone { get; set; }
+        public string? Phone { get; set; }
 
         //[Required]
 
         [StringLength(50, MinimumLength = 7)]
-        public string Email { get; set; }
-        public string PassportNumber { get; set; } = string.Empty;
-        public string Nationality { get; set; } = string.Empty;
+        public string? Email { get; set; }
+        public string? PassportNumber { get; set; } = string.Empty;
+        public string? Nationality { get; set; } = string.Empty;
 
         [StringLength(500)]
-        public string GuestMessages { get; set; }
-        public string WelcomeSign { get; set; }
+        public string? GuestMessages { get; set; }
+        public string? WelcomeSign { get; set; }
 
         [Required]
         public int LanguageId { get; set; }
@@ -49,16 +49,16 @@ namespace CodeTrails.Entities.ReservationEntities
         public bool Completed { get; set; }
 
         [StringLength(500)]
-        public string AgencyMessages { get; set; }
+        public string? AgencyMessages { get; set; }
 
-        public string SiteName { get; set; }
+        public string? SiteName { get; set; }
 
-        public string ReservationUrl { get; set; }
+        public string? ReservationUrl { get; set; }
 
         [StringLength(50)]
-        public string CustomerIp { get; set; }
+        public string? CustomerIp { get; set; }
         [StringLength(50)]
-        public string ExternalReservationId { get; set; }
+        public string? ExternalReservationId { get; set; }
         [Required]
         public decimal Price { get; set; }
         public decimal CustomerPrice { get; set; }
@@ -76,6 +76,6 @@ namespace CodeTrails.Entities.ReservationEntities
         public virtual Language Language { get; set; }
 
         public virtual ICollection<ReservationPassenger> Passengers { get; set; }
-        public virtual ReservationWorkType ReservationWorkType { get; set; }
+        public virtual TransferWorkType ReservationWorkType { get; set; }
     }
 }

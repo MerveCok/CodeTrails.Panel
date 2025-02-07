@@ -19,17 +19,17 @@ namespace CodeTrails.Entities.ReservationEntities
         [Column(TypeName = "smalldatetime")]
         public DateTime? MeetingDate { get; set; }
         [StringLength(150)]
-        public string FromAdressDetails { get; set; }
+        public string? FromAdressDetails { get; set; }
         [StringLength(150)]
-        public string ToAdressDetails { get; set; }
+        public string? ToAdressDetails { get; set; }
         [Required]
         public TransferDirection Direction { get; set; }
         [Column(TypeName = "smalldatetime")]
         public DateTime? FlightDate { get; set; }
         [StringLength(50)]
-        public string FlightComp { get; set; }
+        public string? FlightComp { get; set; }
         [StringLength(50)]
-        public string FlightNumber { get; set; }
+        public string? FlightNumber { get; set; }
         public virtual ReservationItem ReservationItem { get; set; }
         public virtual Place FromPlace { get; set; }
         public virtual Place ToPlace { get; set; }
