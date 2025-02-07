@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System.Globalization;
 using CodeTrails.Business.Mapper;
+using CodeTrails.DataAccess.Abstract.Transfer;
 
 var builder = WebApplication.CreateBuilder(args);
 var keysFolder = Path.Combine(builder.Environment.ContentRootPath, "Keys");
@@ -142,6 +143,8 @@ builder.Services.AddScoped<IAgencyService, AgencyManager>();
 builder.Services.AddScoped<IAgencyDal, EfAgencyDal>();
 builder.Services.AddScoped<IVehicleService, VehicleManager>();
 builder.Services.AddScoped<IVehicleDal, EfVehicleDal>();
+builder.Services.AddScoped<IVehiclesOfDriversService, VehicleOfDriversManager>();
+builder.Services.AddScoped<IVehicleOfDriversDal, EfVehicleOfDriversDal>();
 
 builder.Services.AddAuthentication();
 

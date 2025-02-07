@@ -168,7 +168,7 @@ namespace CodeTrails.Controllers
             return BadRequest();
         }
 
-        [Authorize(Roles = "Administrator, Agent, Supplier")]
+        [Authorize(Roles = "Administrator, Agent, Agency")]
         public ActionResult Settings(int? id)
         {
             var agencyId = 0;
@@ -189,7 +189,7 @@ namespace CodeTrails.Controllers
         [HttpPost]
 
 
-        [Authorize(Roles = "Administrator, Agent, Supplier")]
+        [Authorize(Roles = "Administrator, Agent, Agency")]
         public ActionResult Settings(Agency request, IFormFile newPicture)
         {
             try

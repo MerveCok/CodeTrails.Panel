@@ -28,10 +28,10 @@ namespace CodeTrails.Entities.ReservationEntities
         public int PaymentTypeId { get; set; }
         public virtual PaymentType PaymentType { get; set; }
         public bool UETDSStatus { get; set; } = false;//uetds post edildi mi?
-        public string UETDSRequest { get; set; }
-        public string UETDSResponse { get; set; } //post işlemi gerçekleşti ise ıd buraya kaydedilsin.
-        public string UETDSSeferReferansNo { get; set; }
-        public string UETDSPdfAddress { get; set; }
+        public string? UETDSRequest { get; set; }
+        public string? UETDSResponse { get; set; } //post işlemi gerçekleşti ise ıd buraya kaydedilsin.
+        public string? UETDSSeferReferansNo { get; set; }
+        public string? UETDSPdfAddress { get; set; }
         public DateTime? UETDSPostDate { get; set; }
     }
 }

@@ -14,10 +14,10 @@ namespace CodeTrails.Entities.TransferEntities
         public int TransferPriceListId { get; set; }
 
         [MaxLength(50)]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         [MaxLength(500)]
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         public virtual TransferPriceList TransferPriceList { get; set; }
 
