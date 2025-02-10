@@ -1,17 +1,12 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using CodeTrails.Business.Abstract;
-using CodeTrails.Core.Utilities.Results;
-using CodeTrails.Entities;
-using CodeTrails.Entities.Models;
+﻿using CodeTrails.Business.Abstract;
 using CodeTrails.Controllers;
+using CodeTrails.Entities;
 using CodeTrails.Models.Identity;
 using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using IResult = CodeTrails.Core.Utilities.Results.IResult;
 
 namespace Bidy.Admin.Areas.Cms.Controllers

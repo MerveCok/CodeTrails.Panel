@@ -1,17 +1,14 @@
 ﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
 using CodeTrails.Core.Languages.Seo;
-using CodeTrails.Core.Utilities.Results;
 using CodeTrails.Entities;
 using CodeTrails.Models;
-using CodeTrails.Controllers;
 using CodeTrails.Models.Identity;
 using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Collections.Generic;
 using IHostingEnvironment = Microsoft.AspNetCore.Hosting.IHostingEnvironment;
 
 namespace CodeTrails.Areas.Cms.Controllers

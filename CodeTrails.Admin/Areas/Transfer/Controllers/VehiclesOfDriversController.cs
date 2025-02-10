@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CodeTrails.Admin;
+using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
+using CodeTrails.Entities.TransferEntities;
+using CodeTrails.Models.Identity;
+using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using CodeTrails.Controllers;
-using CodeTrails.Services.LanguageService;
-using CodeTrails.Models.Identity;
-using CodeTrails.Entities.TransferEntities;
-using CodeTrails.Admin;
-using CodeTrails.Business.Abstract;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CodeTrails.Areas.Transfer.Controllers
 {
@@ -25,28 +26,23 @@ namespace CodeTrails.Areas.Transfer.Controllers
         public ActionResult Index()
         {
             var translationResult = _vehiclesOfDriversService.GetAll();
-            if (translationResult.Success)
-            {
-                return View(translationResult.Data);
-            }
-            else
-                return View(new List<VehicleOfDrivers>());
+            return translationResult.Success ? View(translationResult.Data) : (ActionResult)View(new List<VehicleOfDrivers>());
         }
 
         [HttpGet(Routes.Transfer.VehicleOfDriversUpdate)]
         public ActionResult Translator(int? id)
         {
-            if (id.HasValue)
+            ViewBag.DriverTypes = new SelectList(_vehiclesOfDriversService.GetDriverTypes().Data.Select(item => new SelectListItem
             {
-                var translationResult = _vehiclesOfDriversService.GetById(id.Value);
-                if (translationResult.Success)
-                {
-                    return View(translationResult.Data);
-                }
-                else
-                {
-                    return View(new VehicleOfDrivers());
-                }
+                Value = item.Value,
+                Text = item.Text
+            }).ToList(), "Value", "Text");
+
+            if (!id.HasValue) return View(new VehicleOfDrivers());
+            var translationResult = _vehiclesOfDriversService.GetById(id.Value);
+            if (translationResult.Success)
+            {
+                return View(translationResult.Data);
             }
 
             return View(new VehicleOfDrivers());
@@ -58,12 +54,21 @@ namespace CodeTrails.Areas.Transfer.Controllers
         {
             try
             {
-                _vehiclesOfDriversService.Update(vehicleOfDrivers);
+                if (vehicleOfDrivers.DriverId == 0)
+                    _vehiclesOfDriversService.Add(vehicleOfDrivers);
+                else
+                    _vehiclesOfDriversService.Update(vehicleOfDrivers);
                 return RedirectToAction("Index");
             }
             catch (Exception)
             {
             }
+            ViewBag.DriverTypes = new SelectList(_vehiclesOfDriversService.GetDriverTypes().Data.Select(item => new SelectListItem
+            {
+                Value = item.Value,
+                Text = item.Text
+            }).ToList(), "Value", "Text");
+
             return View(vehicleOfDrivers);
         }
 

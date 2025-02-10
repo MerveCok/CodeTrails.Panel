@@ -1,14 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
+﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
+using CodeTrails.Entities.Models;
+using CodeTrails.Models.Identity;
+using CodeTrails.Services.LanguageService;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using CodeTrails.Controllers;
-using CodeTrails.Services.LanguageService;
-using CodeTrails.Models.Identity;
-using CodeTrails.Entities.Models;
-using CodeTrails.Business.Abstract;
-using CodeTrails.Entities;
 
 namespace Bidy.Admin.Areas.Cms.Controllers
 {

@@ -243,7 +243,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link" asp-area="Transfer" asp-controller="Vehicle" asp-action="Index">
+                            <a class="menu-link" href="@Routes.Transfer.Vehicles">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -255,7 +255,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link" asp-area="Transfer" asp-controller="Vehicle" asp-action="IndexPlate">
+                            <a class="menu-link" href="@Routes.Transfer.VehiclesOfPlates">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -267,7 +267,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link" asp-area="Transfer" asp-controller="Vehicle" asp-action="Index">
+                            <a class="menu-link" href="@Routes.Transfer.VehicleOfDrivers">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -279,7 +279,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link" asp-area="Transfer" asp-controller="TransferRoute" asp-action="Index">
+                            <a class="menu-link" href="@Routes.Transfer.TransferRoutes">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -291,7 +291,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link" asp-area="Transfer" asp-controller="TransferPriceList" asp-action="Index">
+                            <a class="menu-link" href="@Routes.Transfer.TransferPriceLists">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -302,7 +302,20 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                      
+                        <!--begin:Menu item-->
+                        <div class="menu-item">
+                            <!--begin:Menu link-->
+                            <a class="menu-link" href="@Routes.Transfer.TransferWorkTypes">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">
+                                    @_localizationService.Get("TransferWorkTypes")
+                                </span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
+                        <!--end:Menu item-->
                     </div>
                     <!--end:Menu sub-->
                 </div>

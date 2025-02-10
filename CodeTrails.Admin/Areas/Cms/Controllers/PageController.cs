@@ -1,7 +1,7 @@
 ﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
 using CodeTrails.Core.Languages.Seo;
 using CodeTrails.Entities;
-using CodeTrails.Controllers;
 using CodeTrails.Models.Identity;
 using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
