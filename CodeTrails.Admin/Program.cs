@@ -145,6 +145,12 @@ builder.Services.AddScoped<IVehicleService, VehicleManager>();
 builder.Services.AddScoped<IVehicleDal, EfVehicleDal>();
 builder.Services.AddScoped<IVehiclesOfDriversService, VehicleOfDriversManager>();
 builder.Services.AddScoped<IVehicleOfDriversDal, EfVehicleOfDriversDal>();
+builder.Services.AddScoped<IVehiclesOfPlatesService, VehiclesOfPlatesManager>();
+builder.Services.AddScoped<IVehicleOfPlatesDal, EfVehicleOfPlatesDal>();
+builder.Services.AddScoped<ITransferRoutesService, TransferRoutesManager>();
+builder.Services.AddScoped<ITransferRoutesDal, EfTransferRoutesDal>();
+builder.Services.AddScoped<ITransferWorkTypesService, TransferWorkTypesManager>();
+builder.Services.AddScoped<ITransferWorkTypesDal, EfTransferWorkTypesDal>();
 
 builder.Services.AddAuthentication();
 

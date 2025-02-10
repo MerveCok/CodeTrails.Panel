@@ -1,12 +1,12 @@
-﻿using CodeTrails.Core.Languages.Seo;
+﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
+using CodeTrails.Core.Languages.Seo;
 using CodeTrails.Entities;
 using CodeTrails.Models.Identity;
 using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using CodeTrails.Controllers;
-using CodeTrails.Business.Abstract;
 
 namespace CodeTrails.Areas.Cms.Controllers
 {

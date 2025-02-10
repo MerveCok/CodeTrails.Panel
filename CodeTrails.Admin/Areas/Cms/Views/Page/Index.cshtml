@@ -58,63 +58,64 @@
                     <table class="table table-rounded table-responsive table-striped border gy-3 gs-3" id="tablo01">
                         <thead>
                             <tr class="fw-bold text-muted fs-3 bg-light">
-                            <th>
-                                @Html.LabelFor(model => model.FirstOrDefault().PageId, "PageId")
-                            </th>
-                            <th>
-                                @Html.LabelFor(model => model.FirstOrDefault().PageName, "Name")
-                            </th>
-                            <th>
-                                @Html.LabelFor(model => model.FirstOrDefault().SeoTypeName, "SeoType")
-                            </th>
-                            <th></th>
-                            <th></th>
-                        </tr>
-                    </thead>
+                                <th>
+                                    @Html.LabelFor(model => model.FirstOrDefault().PageId, "PageId")
+                                </th>
+                                <th>
+                                    @Html.LabelFor(model => model.FirstOrDefault().PageName, "Name")
+                                </th>
+                                <th>
+                                    @Html.LabelFor(model => model.FirstOrDefault().SeoTypeName, "SeoType")
+                                </th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
 
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.PageId)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.PageName)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.SeoTypeName)
-                            </td>
-                            <td>
-                                @foreach (var trns in item.TranslationArr)
-                                {
-                                    <a class="btn btn-@(trns.Value ? "success" : "danger")" role="button" asp-action="Translator" asp-route-languageId="@trns.Key" asp-route-id="@item.PageId">
-                                        @(((Dictionary<int,string>)ViewData["LanguageCodes"]).GetValueOrDefault(trns.Key))
-                                    </a>
-                                }
-                            </td>
-                            <td>
-                                <a asp-area="Cms" asp-controller="Image" asp-action="Index" asp-route-imageKindId="@ImageKindType.Page.GetHashCode()" asp-route-moduleContentId="@item.PageId" class="btn btn-primary" role="button">
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PageId)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PageName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SeoTypeName)
+                                </td>
+                                <td>
+                                    @foreach (var trns in item.TranslationArr)
+                                    {
+                                        <a class="btn btn-@(trns.Value ? "success" : "danger")" role="button" asp-action="Translator" asp-route-languageId="@trns.Key" asp-route-id="@item.PageId">
+                                            @(((Dictionary<int, string>)ViewData["LanguageCodes"]).GetValueOrDefault(trns.Key))
+                                        </a>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-area="Cms" asp-controller="Image" asp-action="Index" asp-route-imageKindId="@ImageKindType.Page.GetHashCode()" asp-route-moduleContentId="@item.PageId" class="btn btn-primary" role="button">
                                         <i class="fa-regular fa-images"></i>Images
-                                </a>
-                                @if (item.IsDeleteAble)
-                                {
-                                    <a class="btn btn-danger delete-button" asp-area="Cms" asp-controller="Page" asp-action="Delete"
+                                    </a>
+                                    @if (item.IsDeleteAble)
+                                    {
+                                        <a class="btn btn-danger delete-button" asp-area="Cms" asp-controller="Page" asp-action="Delete"
                                            asp-route-id="@item.PageId"><i class="fa-solid fa-trash fs-2"></i> Delete</a>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </table>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-@section PageLevelPlugins{
+@section PageLevelPlugins {
 
 }
 
-@section PageLevelScripts{
+@section PageLevelScripts {
     <script>
         $(document).ready(function () {
             Custom.loadDataTableDefaults();

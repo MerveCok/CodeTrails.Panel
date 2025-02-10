@@ -62,4 +62,26 @@
     <ProjectReference Include="..\CodeTrails.Entities\CodeTrails.Entities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <UpToDateCheckInput Remove="Areas\Transfer\Views\VehiclesOfPlates\Translator.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Areas\Transfer\Views\TransferWorkType\Index.cshtml" />
+    <_ContentIncludedByDefault Remove="Areas\Transfer\Views\TransferWorkType\Translator.cshtml" />
+    <_ContentIncludedByDefault Remove="Areas\Transfer\Views\VehiclesOfPlates\Translator.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <UpToDateCheckInput Remove="Areas\Transfer\Views\TransferWorkType\Index.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <UpToDateCheckInput Remove="Areas\Transfer\Views\TransferWorkType\Translator.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Transfer\Views\TransferRoute\" />
+  </ItemGroup>
+
 </Project>
