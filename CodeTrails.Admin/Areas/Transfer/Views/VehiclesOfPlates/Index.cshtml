@@ -1,8 +1,8 @@
-﻿@using CodeTrails.Admin
+@using CodeTrails.Admin
 @using CodeTrails.Entities.Enums;
 @model IEnumerable<CodeTrails.Entities.TransferEntities.VehiclesOfPlates>
 @{
-    ViewBag.PageTitleMain = "VehicleOfDrivers";
+    ViewBag.PageTitleMain = "VehicleOfPlates";
     ViewBag.PageTitleSmall = "List";
     ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
 }
@@ -59,7 +59,7 @@
                                         @item.LisancePlate
                                     </td>
                                     <td>
-                                        @item.Vehicle.VehicleTranslations.Select(k=>k.Name).FirstOrDefault()
+                                        @item.Vehicle.VehicleTranslations.Select(k => k.Name).FirstOrDefault()
                                     </td>
                                     <td>
                                         <a href="@Routes.Transfer.VehiclesOfPlatesUpdate?id=@item.LisancePlateId" class="btn btn-primary" role="button">

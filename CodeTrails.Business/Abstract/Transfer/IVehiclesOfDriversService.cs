@@ -1,4 +1,4 @@
-﻿using CodeTrails.Core.Utilities.Results;
+using CodeTrails.Core.Utilities.Results;
 using CodeTrails.Entities;
 using CodeTrails.Entities.Models;
 using CodeTrails.Entities.TransferEntities;
@@ -8,11 +8,11 @@ namespace CodeTrails.Business.Abstract
 {
     public interface IVehiclesOfDriversService
     {
-        IResult Add(VehicleOfDrivers vehicleOfDrivers);
-        IResult Update(VehicleOfDrivers vehicleOfDrivers);
-        IResult Delete(VehicleOfDrivers vehicleOfDrivers);
+        IResult Add(VehicleOfDrivers seo);
+        IResult Update(VehicleOfDrivers seo);
+        IResult Delete(VehicleOfDrivers seo);
         IDataResult<List<VehicleOfDrivers>> GetAll();
         IDataResult<VehicleOfDrivers> GetById(int id);
-        IDataResult<List<SelectListItem>> GetDriverTypes();
+        IDataResult<IQueryable<DriversType>> GetTypes(int languageId);
     }
 }

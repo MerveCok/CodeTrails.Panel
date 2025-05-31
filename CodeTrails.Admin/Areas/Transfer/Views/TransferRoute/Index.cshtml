@@ -1,31 +1,49 @@
-﻿@using CodeTrails.Entities.Models
-@model IEnumerable<TransferRouteDto>
+@using CodeTrails.Admin
+@using CodeTrails.Entities.Models
+@using CodeTrails.Entities.TransferEntities
+@model System.Collections.Generic.List<TransferRouteDto>
 
 @{
-    ViewBag.PageTitleMain = _localizationService.Get("TransferRoute");
-    ViewBag.PageTitleSmall = _localizationService.Get("List");
+    ViewBag.PageTitleMain = "TransferRoutes";
+    ViewBag.PageTitleSmall = "List";
     ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
 }
-<div class="row">
-    <div class="col-md-12">
-        <!-- BEGIN EXAMPLE TABLE PORTLET-->
-        <div class="portlet">
-            <div class="portlet-title">
-                <div class="caption">
-                    <i class="fa fa-user"></i>@ViewBag.PageTitleSmall
+
+<div class="d-flex flex-column flex-column-fluid">
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PageTitleSmall</h1>
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PageTitleMain</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <li class="breadcrumb-item text-muted">@ViewBag.PageTitleSmall</li>
+                </ul>
             </div>
-                <div class="actions">
-                    <a href="@Url.Action("Create")" class="btn btn-default btn-sm">
-                        <i class="fa fa-pencil"></i> @_localizationService.Get("Add")
+            <div class="d-flex align-items-center gap-2 gap-lg-3">
+                <a href="@Routes.Transfer.TransferRouteCreate" class="btn btn-sm fw-bold btn-primary">
+                    <i class="fa-solid fa-square-plus"></i>  @_localizationService.Get("Ekle")
                 </a>
             </div>
         </div>
-            <div class="portlet-body">
-                <table class="table table-striped table-bordered table-hover" id="tablo01">
+    </div>
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <div class="table-responsive">
+                    <table class="table table-rounded table-striped border gy-3 gs-3" id="tablo01">
                         <thead>
-                        <tr>
-                            <th>@Html.DisplayNameFor(model => model.FromPlaceName)</th>
-                            <th>@Html.DisplayNameFor(model => model.ToPlaceName)</th>
+                            <tr class="fw-bold text-muted fs-3 bg-light">
+                                <th>
+                                    @_localizationService.Get("Nereden")
+                                </th>
+                                <th>
+                                    @_localizationService.Get("Nereye")
+                                </th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -34,15 +52,16 @@
                             {
                                 <tr>
                                     <td>
-                                    @Html.DisplayFor(modelItem => item.FromPlaceName)
+                                        @item.FromPlaceName
                                     </td>
                                     <td>
-                                    @Html.DisplayFor(modelItem => item.ToPlaceName)
+                                        @item.ToPlaceName
                                     </td>
                                     <td>
-                                    <a class="btn btn-success" asp-action="Edit" asp-route-id="@item.TransferRouteId"><i class="fa fa-pencil"></i> @_localizationService.Get("Edit")</a>
-                                    <a class="btn btn-danger delete-button" asp-area="Transfer" asp-controller="TransferRoute" asp-action="Delete"
-                                       asp-route-id="@item.TransferRouteId"><i class="fa fa-trash-o"></i> @_localizationService.Get("Delete")</a>
+                                        <a href="@Routes.Transfer.TransferRouteUpdate?id=@item.TransferRouteId" class="btn btn-primary" role="button">
+                                            <i class="fa fa-pencil-square-o"></i> @_localizationService.Get("Düzenle")
+                                        </a>
+                                        <a class="btn btn-danger delete-button" href="@Routes.Transfer.TransferRouteDelete?id=@item.TransferRouteId"><i class="fa-solid fa-trash fs-2"></i>  @_localizationService.Get("Sil")</a>
                                     </td>
                                 </tr>
                             }
@@ -52,25 +71,12 @@
             </div>
         </div>
     </div>
-
+</div>
 @section PageLevelPlugins {
-    <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/select2/select2.min.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/media/js/jquery.dataTables.min.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/extensions/TableTools/js/dataTables.tableTools.min.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/extensions/ColReorder/js/dataTables.colReorder.min.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/extensions/Scroller/js/dataTables.scroller.min.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js"></script>
-    <!-- END PAGE LEVEL PLUGINS -->
+
 }
 
 @section PageLevelScripts {
-    <script>
-        $(document).ready(function () {
-            Custom.loadDataTableDefaults();
-            var table = $('#tablo01');
-            table.DataTable();
-        });
-    </script>
+
 }
 

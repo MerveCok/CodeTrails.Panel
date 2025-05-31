@@ -1,9 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
 using CodeTrails.Core.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace CodeTrails.Entities.ReservationEntities
 {
-    public class TransferWorkType : IEntity
+    public class TransferWorkType:IEntity
     {
         [Key]
         public int WorkTypeId { get; set; }

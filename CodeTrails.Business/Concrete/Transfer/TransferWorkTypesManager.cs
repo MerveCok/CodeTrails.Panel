@@ -1,4 +1,4 @@
-﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Business.Abstract;
 using CodeTrails.Core.Utilities.Results;
 using CodeTrails.DataAccess.Abstract;
 using CodeTrails.DataAccess.Abstract.Transfer;
@@ -38,7 +38,7 @@ namespace CodeTrails.Business.Concrete
 
         public IDataResult<TransferWorkType> GetById(int id)
         {
-            var transferWorkTypes=_transferWorkTypesDal.Get(u => u.WorkTypeId == id);
+            var transferWorkTypes = _transferWorkTypesDal.Get(u => u.WorkTypeId == id);
             if (transferWorkTypes is null)
             {
                 return new ErrorDataResult<TransferWorkType>();

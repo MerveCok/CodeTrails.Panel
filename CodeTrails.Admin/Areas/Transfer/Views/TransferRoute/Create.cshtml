@@ -1,139 +1,144 @@
-﻿@using CodeTrails.Entities.TransferEntities
-@model TransferRoute
-
+﻿@using CodeTrails.Admin
+@model CodeTrails.Entities.TransferEntities.TransferRoute
 @{
-    ViewBag.PageTitleMain = _localizationService.Get("TransferRoute");
-    ViewBag.PageTitleSmall = _localizationService.Get("Create");
-    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
-    decimal? km = null;
-    if (Model != null)
-    {
-        if (Model.DistanceInKm.HasValue)
-        {
-            km = Model.DistanceInKm;
-        }
-    }
+    ViewBag.PlaceTitleMain = "TransferRoutes";
+    ViewBag.PlaceTitleSmall = "Translator";
+    ViewBag.Title = ViewBag.PlaceTitleSmall + " " + ViewBag.PlaceTitleMain;
 }
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet">
-            <div class="portlet-title">
-                <div class="caption" style="float: left;">
-                    <i class="fa fa-reorder"></i> @ViewBag.PageTitleSmall
-                </div>
-                <div style="float: right;">
-                    @Html.ActionLink(_localizationService.Get("Back To List"), "Index")
-                </div>
-                <div style="clear: both;"></div>
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Place title-->
+            <div class="Place-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="Place-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PlaceTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PlaceTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PlaceTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
             </div>
-            <div class="portlet-body form">
-                <!-- BEGIN FORM-->
-                @using (Html.BeginForm("Create", "TransferRoute", FormMethod.Post, new { @class = "form-horizontal" }))
-                {
-                    @Html.AntiForgeryToken()
+            <!--end::Place title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" href="@Routes.Transfer.TransferRouteCreate">
+                            <!-- BEGIN FORM-->
+                            @Html.AntiForgeryToken()
 
-                    <div class="form-body">
-                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                        <div class="form-group">
-                            @Html.LabelFor(model => model.FromPlaceId, htmlAttributes: new { @class = "control-label col-md-3" })
-                            <div class="col-md-4">
-                                @Html.DropDownList("FromPlaceId", (IEnumerable<SelectListItem>)ViewBag.Places, htmlAttributes: new { @class = "form-control col-sm-9 select2me" })
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(model => model.TransferRouteId)
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.FromPlaceId, _localizationService.Get("FromPlace"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.DropDownListFor(x => x.FromPlaceId, (SelectList)ViewBag.Places, htmlAttributes: new { @class = "form-control" })
                                 @Html.ValidationMessageFor(model => model.FromPlaceId, "", new { @class = "text-danger" })
                             </div>
-                        </div>
-                        <div class="form-group">
-                            @Html.LabelFor(model => model.ToPlaceId, htmlAttributes: new { @class = "control-label col-md-3" })
-                            <div class="col-md-4">
-                                @Html.DropDownList("ToPlaceId", (IEnumerable<SelectListItem>)ViewBag.Places, htmlAttributes: new { @class = "form-control col-sm-9 select2me" })
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.ToPlaceId, _localizationService.Get("ToPlace"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.DropDownListFor(x => x.ToPlaceId, (SelectList)ViewBag.Places, htmlAttributes: new { @class = "form-control" })
                                 @Html.ValidationMessageFor(model => model.ToPlaceId, "", new { @class = "text-danger" })
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" asp-for="DistanceInKm"></label>
-                            <div class="col-md-4">
-                                <input type="hidden" asp-for="DistanceInKm" id="MainDistanceInKm" />
-                                <input type="text" value="@(km)" class="form-control" autocomplete="off" placeholder="0.0" id="DistanceInKm" data-inputmask="'alias': 'decimal', 'groupSeparator': ',', 'autoGroup': true, 'rightAlign': false, 'digits': 1, 'digitsOptional': false, 'placeholder': '0'" />
-                                <span class="text-danger" asp-validation-for="DistanceInKm"></span>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DistanceInKm, _localizationService.Get("DistanceInKm"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DistanceInKm, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DistanceInKm, "", new { @class = "text-danger" })
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" asp-for="DurationDay"></label>
-                            <div class="col-md-4">
-                                <input asp-for="DurationDay" min="0" max="365" class="form-control" />
-                                <span class="text-danger" asp-validation-for="DurationDay"></span>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DurationDay, _localizationService.Get("DurationDay"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DurationDay, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DurationDay, "", new { @class = "text-danger" })
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" asp-for="DurationHour"></label>
-                            <div class="col-md-4">
-                                <input asp-for="DurationHour" min="0" max="24" class="form-control" />
-                                <span class="text-danger" asp-validation-for="DurationHour"></span>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DurationHour, _localizationService.Get("DurationHour"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DurationHour, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DurationHour, "", new { @class = "text-danger" })
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" asp-for="DurationMinute"></label>
-                            <div class="col-md-4">
-                                <input asp-for="DurationMinute" min="0" max="60" class="form-control" />
-                                <span class="text-danger" asp-validation-for="DurationMinute"></span>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DurationMinute, _localizationService.Get("DurationMinute"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DurationMinute, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DurationMinute, "", new { @class = "text-danger" })
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" asp-for="IsPopular">@_localizationService.Get("IsPopular")</label>
-                            <div class="col-md-4">
-                                <input asp-for="IsPopular" type="checkbox" class="form-control" />
-                                <span class="text-danger" asp-validation-for="IsPopular"></span>
+                            <div class="fv-row mb-3">
+                                <div class="checkbox-list">
+                                    <div class="checkbox-item">
+                                        @Html.CheckBoxFor(model => model.IsPopular)
+                                        @Html.LabelFor(model => model.IsPopular, _localizationService.Get("IsPopular"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                        @Html.ValidationMessageFor(model => model.IsPopular, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" asp-for="OrderId">@_localizationService.Get("Order")</label>
-                            <div class="col-md-4">
-                                <input asp-for="OrderId" min="0" class="form-control" />
-                                <span class="text-danger" asp-validation-for="OrderId"></span>
+                            <div class="fv-row mb-3">
+                                <div class="checkbox-list">
+                                    <div class="checkbox-item">
+                                        @Html.CheckBoxFor(model => model.IsSyncronizedWithReturnRoute)
+                                        @Html.LabelFor(model => model.IsSyncronizedWithReturnRoute, _localizationService.Get("IsSyncronizedWithReturnRoute"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                        @Html.ValidationMessageFor(model => model.IsSyncronizedWithReturnRoute, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-md-3" for="CreateReturnRoute">Create Return Route</label>
-                            <div class="col-md-4">
-                                <input type="checkbox" value="true" name="CreateReturnRoute" class="form-control" />
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.OrderId, _localizationService.Get("OrderId"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.OrderId, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OrderId, "", new { @class = "text-danger" })
                             </div>
-                        </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
                     </div>
-                    <div class="form-actions">
-                        <div class="row">
-                            <div class="col-md-offset-3 col-md-9">
-                                <button type="submit" class="btn btn-info">@_localizationService.Get("Submit")</button>
-                                <a class="btn btn-default" role="button" href="@Url.Action("Index")">@_localizationService.Get("Cancel")</a>
-                            </div>
-                        </div>
-                    </div>
-                }
+                </div>
             </div>
         </div>
     </div>
 </div>
 @section PageLevelScripts {
-    <script>
-        $(document).ready(function () {
-            $("#DistanceInKm").inputmask();
-            var DistanceInKm = parseFloat($("#DistanceInKm").val().replace(' ', '').replaceAll(',', ''));
-            $("#DistanceInKm").on("change", function () {
-                DistanceInKm = parseFloat($("#DistanceInKm").val().replace(' ', '').replaceAll(',', ''));
-                if (DistanceInKm > 0) {
-                    $("#MainDistanceInKm").val(DistanceInKm.toString());
-                }
-                else {
-                    $("#MainDistanceInKm").val('');
-                }
-            });
-        });
-    </script>
+
 }
 
 @section PageLevelPlugins {
-    <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <link href="~/Scripts/Inputmask5.x/inputmask.css" rel="stylesheet" />
-    <script src="~/Scripts/Inputmask5.x/dist/jquery.inputmask.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/select2/select2.min.js"></script>
-    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/ckeditor/ckeditor.js"></script>
-    <!-- END PAGE LEVEL PLUGINS -->
+
 }
+
+

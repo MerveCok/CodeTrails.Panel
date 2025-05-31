@@ -1,5 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
 using CodeTrails.Core.Entities;
+using System.ComponentModel.DataAnnotations;
 
 
 namespace CodeTrails.Entities.TransferEntities

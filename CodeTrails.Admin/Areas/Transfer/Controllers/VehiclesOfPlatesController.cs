@@ -1,9 +1,9 @@
-﻿using CodeTrails.Admin;
+using CodeTrails.Admin;
+using CodeTrails.Admin.Services.LanguageService;
 using CodeTrails.Business.Abstract;
 using CodeTrails.Controllers;
 using CodeTrails.Entities.TransferEntities;
 using CodeTrails.Models.Identity;
-using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -67,7 +67,7 @@ namespace CodeTrails.Areas.Transfer.Controllers
             catch (Exception)
             {
             }
-   
+
             return View(vehiclesOfPlates);
         }
 

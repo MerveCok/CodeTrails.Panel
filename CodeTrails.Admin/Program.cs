@@ -150,6 +150,10 @@ builder.Services.AddScoped<ITransferPriceService, TransferPriceManager>();
 builder.Services.AddScoped<ITransferPriceDal, EfTransferPriceDal>();
 builder.Services.AddScoped<ITransferRouteService, TransferRouteManager>();
 builder.Services.AddScoped<ITransferRouteDal, EfTransferRouteDal>();
+builder.Services.AddScoped<ITransferWorkTypesService, TransferWorkTypesManager>();
+builder.Services.AddScoped<ITransferWorkTypesDal, EfTransferWorkTypesDal>();
+builder.Services.AddScoped<IVehiclesOfPlatesService, VehiclesOfPlatesManager>();
+builder.Services.AddScoped<IVehicleOfPlatesDal, EfVehicleOfPlatesDal>();
 
 builder.Services.AddAuthentication();
 

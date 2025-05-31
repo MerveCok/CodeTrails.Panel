@@ -1,4 +1,4 @@
-﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Business.Abstract;
 using CodeTrails.Core.Utilities.Results;
 using CodeTrails.DataAccess.Abstract;
 using CodeTrails.DataAccess.Abstract.Transfer;
@@ -37,7 +37,7 @@ namespace CodeTrails.Business.Concrete
 
         public IDataResult<VehiclesOfPlates> GetById(int id)
         {
-            var vehiclesOfPlates=_vehiclesOfPlatesDal.Get(u => u.LisancePlateId == id);
+            var vehiclesOfPlates = _vehiclesOfPlatesDal.Get(u => u.LisancePlateId == id);
             if (vehiclesOfPlates is null)
             {
                 return new ErrorDataResult<VehiclesOfPlates>();

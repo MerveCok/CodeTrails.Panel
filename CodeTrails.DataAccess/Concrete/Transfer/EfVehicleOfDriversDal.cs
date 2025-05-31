@@ -1,4 +1,4 @@
-﻿using CodeTrails.DataAccess.Abstract;
+using CodeTrails.DataAccess.Abstract;
 using CodeTrails.Entities;
 using CodeTrails.Entities.TransferEntities;
 using CodeTrails.Entities.Enums;
@@ -8,21 +8,20 @@ using System.Web.Mvc;
 using Core.DataAccess.EntityFramework;
 using CodeTrails.DataAccess.Abstract.Transfer;
 
-namespace CodeTrails.DataAccess.Concrete;
-
-public class EfVehicleOfDriversDal : EfEntityRepositoryBase<VehicleOfDrivers, MerAppDbContext>, IVehicleOfDriversDal
+namespace CodeTrails.DataAccess.Concrete
 {
-    private readonly MerAppDbContext _context;
-    public EfVehicleOfDriversDal(MerAppDbContext context) : base(context)
+    public class EfVehicleOfDriversDal : EfEntityRepositoryBase<VehicleOfDrivers, MerAppDbContext>, IVehicleOfDriversDal
     {
-        _context = context;
-    }
-
-    public List<SelectListItem> GetDriverTypes() =>
-        _context.DriversType?.ToList().Select(x => new SelectListItem()
+        private readonly MerAppDbContext _context;
+        public EfVehicleOfDriversDal(MerAppDbContext context) : base(context)
         {
-            Text = x.TypeName,
-            Value = x.TypeId.ToString()
-        }).ToList();
+            _context = context;
+        }
+
+        public IQueryable<DriversType> GetTypes(int languageId)
+        {
+            return _context.DriversType.Where(k=>k.LanguageId==languageId);
+        }
+    }
 }
 

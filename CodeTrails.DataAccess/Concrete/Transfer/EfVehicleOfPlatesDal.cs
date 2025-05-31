@@ -1,4 +1,4 @@
-﻿using CodeTrails.DataAccess.Abstract;
+using CodeTrails.DataAccess.Abstract;
 using CodeTrails.Entities;
 using CodeTrails.Entities.TransferEntities;
 using CodeTrails.Entities.Enums;
@@ -19,9 +19,9 @@ public class EfVehicleOfPlatesDal : EfEntityRepositoryBase<VehiclesOfPlates, Mer
     }
 
     public List<SelectListItem> GetDriverTypes() =>
-        _context.Vehicles.Include(v=>v.VehicleTranslations)?.ToList().Select(x => new SelectListItem()
+        _context.Vehicles.Include(v => v.VehicleTranslations)?.ToList().Select(x => new SelectListItem()
         {
-            Text = x.VehicleTranslations.Select(n=>n.Name).FirstOrDefault(),
+            Text = x.VehicleTranslations.Select(n => n.Name).FirstOrDefault(),
             Value = x.VehicleId.ToString()
         }).ToList();
 }

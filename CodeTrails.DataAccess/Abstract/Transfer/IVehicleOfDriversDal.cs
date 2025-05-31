@@ -1,4 +1,4 @@
-﻿using CodeTrails.Entities.Models;
+using CodeTrails.Entities.Models;
 using CodeTrails.Entities.TransferEntities;
 using CodeTrails.Entities;
 using System;
@@ -13,6 +13,6 @@ namespace CodeTrails.DataAccess.Abstract.Transfer
 {
     public interface IVehicleOfDriversDal : IEntityRepository<VehicleOfDrivers>
     {
-        public List<SelectListItem> GetDriverTypes();
+        IQueryable<DriversType> GetTypes(int languageId);
     }
 }

@@ -1,10 +1,10 @@
-﻿using CodeTrails.Core.Entities;
+using CodeTrails.Core.Entities;
 using System.ComponentModel.DataAnnotations;
 
 
 namespace CodeTrails.Entities.TransferEntities
 {
-    public class TransferRoute:IEntity
+    public class TransferRoute : IEntity
     {
         public int TransferRouteId { get; set; }
         public int FromPlaceId { get; set; }

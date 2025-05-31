@@ -1,4 +1,4 @@
-﻿@model CodeTrails.Core.Utilities.Results.IDataResult<CodeTrails.Entities.PageTranslation>
+@model CodeTrails.Core.Utilities.Results.IDataResult<CodeTrails.Entities.PageTranslation>
 
 @{
     ViewBag.PageTitleMain = "PageName";
@@ -10,15 +10,15 @@
     @*<div class="col-md-12">
         <div class="portlet">
             <div class="portlet-body">*@
-                @Html.Raw(Model.Data.PageContent)
-            @*</div>
+    @Html.Raw(Model.Data.PageContent)
+    @*</div>
         </div>
     </div>*@
 </div>
-@section PageLevelScripts{
+@section PageLevelScripts {
 
 }
 
-@section PageLevelPlugins{
+@section PageLevelPlugins {
 
 }
