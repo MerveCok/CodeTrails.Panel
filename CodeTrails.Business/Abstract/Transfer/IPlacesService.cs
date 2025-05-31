@@ -9,6 +9,7 @@ namespace CodeTrails.Business.Abstract
     public interface IPlacesService
     {
         IDataResult<List<PlacesModel>> GetAll(List<Language> languages);
+        IDataResult<List<PlaceTranslation>> GetAllPlaceTranslation();
         IDataResult<List<SelectListItem>> GetPlaceSelectList(int langId);
         IDataResult<Place> Find(int Id);
         IDataResult<PlaceTranslation> GetTranslation(int Id, int LangId);

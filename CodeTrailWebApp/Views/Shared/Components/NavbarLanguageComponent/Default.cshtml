@@ -1,0 +1,31 @@
+﻿@using CodeTrails.Core.Languages
+@using CodeTrails.Entities.Models
+@model List<CodeTrails.Entities.Models.LanguageModel>
+@inject IActiveLanguageService LanguageService;
+@{
+    var activeLanguage = (LanguageModel)ViewBag.ActiveLanguage;
+}
+@*<li class="menu-language">
+
+</li>*@
+
+
+
+<li aria-haspopup="true" class="lang mobile-last-link">
+    <a href="/" class="h-link" aria-label="header language" title="@activeLanguage.LanguageTitle">@activeLanguage.LanguageTitle<span class="wsarrow"></span></a>
+    <ul class="sub-menu">
+        @foreach (var item in Model)
+        {
+            <li aria-haspopup="true">
+                <a href="@item.Path" title="@item.LanguageTitle">
+                    @item.LanguageTitle
+                </a>
+            </li>
+        }
+    </ul>
+</li>
+
+@{
+    var a = LanguageService.LanguageId;
+    var B = a;
+}

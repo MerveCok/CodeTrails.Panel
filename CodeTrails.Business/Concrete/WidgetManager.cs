@@ -33,7 +33,7 @@ namespace CodeTrails.Business.Concrete
             {
                 return new ErrorDataResult<string>("Bulunamadı");
             }
-            return new SuccessDataResult<string>(result);
+            return new SuccessDataResult<string>(message:"Başarılı", data:result);
         }
 
         public IDataResult<List<WidgetModel>> GetWidgets(List<Entities.Language> languages)

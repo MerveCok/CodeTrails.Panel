@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CodeTrails.Languages;
 
 namespace CodeTrails.DataAccess.Concrete
 {
@@ -104,6 +105,11 @@ namespace CodeTrails.DataAccess.Concrete
                 }
             }
             return ServicesModels;
+        }
+        public List<Service> GetAll(int languageId)
+        {
+           
+            return _context.Services.Include(K=>K.ServiceTranslations.Where(L=>L.LanguageId== languageId)).ToList();
         }
 
         public ServiceTranslation GetTranslation(int Id, int LangId)

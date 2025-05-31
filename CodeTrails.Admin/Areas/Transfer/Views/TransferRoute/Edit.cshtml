@@ -1,0 +1,145 @@
+﻿@using CodeTrails.Entities.TransferEntities
+@model TransferRoute
+
+@{
+    ViewBag.PageTitleMain = _localizationService.Get("TransferRoute");
+    ViewBag.PageTitleSmall = _localizationService.Get("Edit");
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+    var places = (IEnumerable<SelectListItem>)ViewBag.Places;
+    var result = places.ToList();
+    decimal? km = null;
+    if (Model != null)
+    {
+        if (Model.DistanceInKm.HasValue)
+        {
+            km = Model.DistanceInKm;
+        }
+    }
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet">
+            <div class="portlet-title">
+                <div class="caption" style="float: left;">
+                    <i class="fa fa-reorder"></i> @ViewBag.PageTitleSmall
+                </div>
+                <div style="float: right;">
+                    @Html.ActionLink(_localizationService.Get("Back To List"), "Index")
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="portlet-body form">
+                <!-- BEGIN FORM-->
+                @using (Html.BeginForm("Edit", "TransferRoute", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="TransferRouteId" />
+                    <input type="hidden" asp-for="MainRouteId" />
+                    <input type="hidden" asp-for="ReturnRouteId" />
+                    <div class="form-body">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="FromPlaceId"></label>
+                            <div class="col-md-4">
+                                <input type="hidden" asp-for="FromPlaceId" />
+                                <select asp-for="FromPlaceId" name="ReadOnlyFromPlaceId" id="ReadOnlyFromPlaceId" disabled class="form-control disabled col-sm-9 select2me" asp-items="result"></select>
+                                <span class="text-danger" asp-validation-for="FromPlaceId"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="ToPlaceId"></label>
+                            <div class="col-md-4">
+                                <input type="hidden" asp-for="ToPlaceId" />
+                                <select asp-for="ToPlaceId" name="ReadOnlyToPlaceId" id="ReadOnlyToPlaceId" disabled class="form-control disabled col-sm-9 select2me" asp-items="result"></select>
+                                <span class="text-danger" asp-validation-for="ToPlaceId"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="DistanceInKm"></label>
+                            <div class="col-md-4">
+                                <input type="hidden" asp-for="DistanceInKm" id="MainDistanceInKm" />
+                                <input type="text" value="@(km)" class="form-control" autocomplete="off" placeholder="0.0" id="DistanceInKm" data-inputmask="'alias': 'decimal', 'groupSeparator': ',', 'autoGroup': true, 'rightAlign': false, 'digits': 1, 'digitsOptional': false, 'placeholder': '0'" />
+                                <span class="text-danger" asp-validation-for="DistanceInKm"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="DurationDay"></label>
+                            <div class="col-md-4">
+                                <input asp-for="DurationDay" min="0" max="365" class="form-control" />
+                                <span class="text-danger" asp-validation-for="DurationDay"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="DurationHour"></label>
+                            <div class="col-md-4">
+                                <input asp-for="DurationHour" min="0" max="24" class="form-control" />
+                                <span class="text-danger" asp-validation-for="DurationHour"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="DurationMinute"></label>
+                            <div class="col-md-4">
+                                <input asp-for="DurationMinute" min="0" max="60" class="form-control" />
+                                <span class="text-danger" asp-validation-for="DurationMinute"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="IsPopular">@_localizationService.Get("IsPopular")</label>
+                            <div class="col-md-4">
+                                <input asp-for="IsPopular" type="checkbox" class="form-control" />
+                                <span class="text-danger" asp-validation-for="IsPopular"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="OrderId">@_localizationService.Get("Order")</label>
+                            <div class="col-md-4">
+                                <input asp-for="OrderId" min="0" class="form-control" />
+                                <span class="text-danger" asp-validation-for="OrderId"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" asp-for="IsSyncronizedWithReturnRoute"></label>
+                            <div class="col-md-4">
+                                <input type="checkbox" asp-for="IsSyncronizedWithReturnRoute" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button type="submit" class="btn btn-info">@_localizationService.Get("Submit")</button>
+                                <a class="btn btn-default" role="button" href="@Url.Action("Index")">@_localizationService.Get("Cancel")</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts {
+    <script>
+        $(document).ready(function () {
+            $("#DistanceInKm").inputmask();
+            var DistanceInKm = parseFloat($("#DistanceInKm").val().replace(' ', '').replaceAll(',', ''));
+            $("#DistanceInKm").on("change", function () {
+                DistanceInKm = parseFloat($("#DistanceInKm").val().replace(' ', '').replaceAll(',', ''));
+                if (DistanceInKm > 0) {
+                    $("#MainDistanceInKm").val(DistanceInKm.toString());
+                }
+                else {
+                    $("#MainDistanceInKm").val('');
+                }
+            });
+        });
+    </script>
+}
+
+@section PageLevelPlugins {
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <link href="~/Scripts/Inputmask5.x/inputmask.css" rel="stylesheet" />
+    <script src="~/Scripts/Inputmask5.x/dist/jquery.inputmask.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/select2/select2.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/ckeditor/ckeditor.js"></script>
+    <!-- END PAGE LEVEL PLUGINS -->
+}

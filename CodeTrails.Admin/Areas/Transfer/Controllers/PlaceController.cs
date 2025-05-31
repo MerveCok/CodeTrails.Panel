@@ -1,24 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc;
+﻿using CodeTrails.Admin;
+using CodeTrails.Admin.Services.LanguageService;
+using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
+using CodeTrails.Core.Languages.Seo;
+using CodeTrails.Entities.Enums;
+using CodeTrails.Entities.Models;
+using CodeTrails.Entities.TransferEntities;
+using CodeTrails.Models.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Text.RegularExpressions;
-using System.Text;
-using CodeTrails.Controllers;
-using CodeTrails.Entities;
-using CodeTrails.Core.Languages.Seo;
-using CodeTrails.Services.LanguageService;
-using CodeTrails.Models.Identity;
-using CodeTrails.Models;
-using CodeTrails.Entities.Enums;
-using CodeTrails.Entities.TransferEntities;
-using CodeTrails.Admin;
-using CodeTrails.Business.Abstract;
-using CodeTrails.Business.ValidationRules.FluentValidation;
-using Merapp.Core.Aspects.Autofac.Validation;
-using System.Linq;
-using CodeTrails.Entities.Models;
 
 namespace CodeTrails.Areas.Transfer.Controllers
 {

@@ -88,7 +88,13 @@ namespace CodeTrails.DataAccess.Concrete
                  .ToList();
             return model;
         }
-
+        public List<Vehicle> GetVehicle(int langId)
+        {
+            var model = _context.Vehicles
+                 .Include(x => x.VehicleTranslations)
+                 .ToList();
+            return model;
+        }
         public VehicleTranslation GetTranslation(int Id, int LangId)
         {
             var vehicleTranslations = _context.VehicleTranslations
@@ -147,6 +153,13 @@ namespace CodeTrails.DataAccess.Concrete
 
             _context.SaveChanges();
 
+        }
+
+        public List<Vehicle> GetAllVehicle()
+        {
+            return _context.Vehicles
+                .Include(x => x.VehicleTranslations)
+                .ToList();
         }
     }
 }

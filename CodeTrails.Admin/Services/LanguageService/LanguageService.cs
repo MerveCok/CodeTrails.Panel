@@ -1,17 +1,16 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using CodeTrails.Entities;
-using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
-namespace Bidy.Admin.Services.LanguageService
+namespace CodeTrails.Admin.Services.LanguageService
 {
-    public class LanguageServiceImpl : ILanguageService
+    public class LanguageService : ILanguageService
     {
         private readonly MerAppDbContext _context;
 
-        public LanguageServiceImpl(MerAppDbContext context)
+        public LanguageService(MerAppDbContext context)
         {
             _context = context;
         }

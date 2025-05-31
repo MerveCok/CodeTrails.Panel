@@ -1,0 +1,127 @@
+﻿@using CodeTrails.Entities.TransferEntities
+@model TransferPriceListTranslation
+
+@{
+    ViewBag.PageTitleMain = _localizationService.Get("TransferPriceList");
+    ViewBag.PageTitleSmall = _localizationService.Get("Translator");
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet">
+            <div class="portlet-title">
+                <div class="caption" style="float: left;">
+                    <i class="fa fa-reorder"></i> @ViewBag.PageTitleSmall
+                </div>
+                <div style="float: right;">
+                    @Html.ActionLink(_localizationService.Get("Back To List"), "Index")
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="portlet-body form">
+                <!-- BEGIN FORM-->
+                @using (Html.BeginForm("Translator", "TransferPriceList", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="form-body">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        @Html.HiddenFor(model => model.TransferPriceListTranslationId)
+                        @Html.HiddenFor(model => model.LanguageId)
+                        @Html.HiddenFor(model => model.TransferPriceListId)
+                        @Html.HiddenFor(model => model.TransferPriceList.TransferPriceListId)
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LanguageId, "LanguageId", htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.DropDownListFor(x => x.LanguageId, (IEnumerable<SelectListItem>)ViewBag.LanguageId, null, htmlAttributes: new { @class = "form-control", disabled = "disabled" })
+                                @Html.ValidationMessageFor(model => model.LanguageId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TransferPriceList.CurrencyId, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.DropDownListFor(x => x.TransferPriceList.CurrencyId, (IEnumerable<SelectListItem>)ViewBag.CurrencyId, htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.TransferPriceList.CurrencyId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TransferPriceList.AgencyId, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.DropDownListFor(x => x.TransferPriceList.AgencyId, (IEnumerable<SelectListItem>)ViewBag.SupplierId, "", htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.TransferPriceList.AgencyId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TransferPriceList.SaleStartDate, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(x => x.TransferPriceList.SaleStartDate, htmlAttributes: new { @class = "form-control date-picker" })
+                                @Html.ValidationMessageFor(model => model.TransferPriceList.SaleStartDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TransferPriceList.SaleEndDate, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(x => x.TransferPriceList.SaleEndDate, htmlAttributes: new { @class = "form-control date-picker" })
+                                @Html.ValidationMessageFor(model => model.TransferPriceList.SaleEndDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TransferPriceList.OperationStartDate, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(x => x.TransferPriceList.OperationStartDate, htmlAttributes: new { @class = "form-control date-picker" })
+                                @Html.ValidationMessageFor(model => model.TransferPriceList.OperationStartDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TransferPriceList.OperationEndDate, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(x => x.TransferPriceList.OperationEndDate, htmlAttributes: new { @class = "form-control date-picker" })
+                                @Html.ValidationMessageFor(model => model.TransferPriceList.OperationEndDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-4">
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextAreaFor(model => model.Description, new { @class = "ckeditor form-control" })
+                                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button type="submit" class="btn btn-info">@_localizationService.Get("Submit")</button>
+                                <a class="btn btn-default" role="button" href="@Url.Action("Index")">@_localizationService.Get("Cancel")</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <!-- END FORM-->
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts {
+    <script>
+        $(document).ready(function () {
+            $(".date-picker").datepicker();
+        });
+    </script>
+}
+
+@section PageLevelPlugins {
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/select2/select2.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/ckeditor/ckeditor.js"></script>
+    <script src="~/Themes/conquer20/assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <link href="~/Themes/conquer20/assets/plugins/bootstrap-datepicker/css/datepicker3.css" rel="stylesheet" />
+    <!-- END PAGE LEVEL PLUGINS -->
+}

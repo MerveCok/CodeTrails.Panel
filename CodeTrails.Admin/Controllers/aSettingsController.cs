@@ -1,11 +1,10 @@
-﻿using CodeTrails.Entities;
+﻿using CodeTrails.Admin.Services.LanguageService;
+using CodeTrails.Entities;
 using CodeTrails.Models.Identity;
-using CodeTrails.Services.LanguageService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
 
 namespace CodeTrails.Controllers
 {

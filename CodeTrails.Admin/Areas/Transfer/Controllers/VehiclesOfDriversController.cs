@@ -1,12 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CodeTrails.Admin;
+using CodeTrails.Admin.Services.LanguageService;
+using CodeTrails.Business.Abstract;
+using CodeTrails.Controllers;
+using CodeTrails.Entities.TransferEntities;
+using CodeTrails.Models.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using CodeTrails.Controllers;
-using CodeTrails.Services.LanguageService;
-using CodeTrails.Models.Identity;
-using CodeTrails.Entities.TransferEntities;
-using CodeTrails.Admin;
-using CodeTrails.Business.Abstract;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CodeTrails.Areas.Transfer.Controllers
 {

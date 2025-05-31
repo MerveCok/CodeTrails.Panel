@@ -9,6 +9,7 @@ namespace CodeTrails.Business.Abstract
     public interface IVehicleService
     {
         IDataResult<List<VehicleModel>> GetAll(List<Language> languages);
+        IDataResult<List<Vehicle>> GetAllVehicle();
         IDataResult<List<SelectListItem>> GetVehicleSelectList(int langId);
         IDataResult<Vehicle> Find(int Id);
         IDataResult<VehicleTranslation> GetTranslation(int Id, int LangId);

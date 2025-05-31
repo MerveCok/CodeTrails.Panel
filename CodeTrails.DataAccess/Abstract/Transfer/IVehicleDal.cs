@@ -13,5 +13,6 @@ namespace CodeTrails.DataAccess.Abstract
         void Update (VehicleTranslation VehicleTranslation);
         void Delete (int Id);
         List<SelectListItem> GetAll(int langId);
+        List<Vehicle> GetAllVehicle();
     }
 }

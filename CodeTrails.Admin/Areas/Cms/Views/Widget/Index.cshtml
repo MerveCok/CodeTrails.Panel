@@ -1,4 +1,6 @@
-﻿@model List<CodeTrails.Entities.Models.WidgetModel>
+﻿@using CodeTrails.Entities.Enums
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<CodeTrails.Entities.Models.WidgetModel>
 
 @{
     ViewBag.PageTitleMain = "Widgets";
@@ -92,6 +94,12 @@
                                     }
                                 </td>
                                 <td>
+                                    <a asp-area="Cms" asp-controller="Image" asp-action="Index" asp-route-imageKindId="@ImageKindType.SectionDarkImages.GetHashCode()" asp-route-moduleContentId="@item.WidgetId" class="btn btn-dark" role="button">
+                                        <i class="fa-regular fa-images"></i>Dark Image
+                                    </a>
+                                    <a asp-area="Cms" asp-controller="Image" asp-action="Index" asp-route-imageKindId="@ImageKindType.SectionLightImages.GetHashCode()" asp-route-moduleContentId="@item.WidgetId" class="btn btn-light" role="button">
+                                        <i class="fa-regular fa-images"></i>Light Image
+                                    </a>
                                     <a class="btn btn-danger delete-button" asp-area="Cms" asp-controller="Widget" asp-action="Delete"
                                        asp-route-id="@item.WidgetId"> <i class="fa-solid fa-trash fs-2"></i> Delete</a>
                                 </td>

@@ -1,0 +1,75 @@
+﻿@using CodeTrails.Entities.Models
+@model IEnumerable<TransferRouteDto>
+
+@{
+    ViewBag.PageTitleMain = _localizationService.Get("TransferRoute");
+    ViewBag.PageTitleSmall = _localizationService.Get("List");
+    ViewBag.Title = ViewBag.PageTitleSmall + " " + ViewBag.PageTitleMain;
+}
+<div class="row">
+    <div class="col-md-12">
+        <!-- BEGIN EXAMPLE TABLE PORTLET-->
+        <div class="portlet">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="fa fa-user"></i>@ViewBag.PageTitleSmall
+                </div>
+                <div class="actions">
+                    <a href="@Url.Action("Create")" class="btn btn-default btn-sm">
+                        <i class="fa fa-pencil"></i> @_localizationService.Get("Add")
+                    </a>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <table class="table table-striped table-bordered table-hover" id="tablo01">
+                    <thead>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.FromPlaceName)</th>
+                            <th>@Html.DisplayNameFor(model => model.ToPlaceName)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FromPlaceName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ToPlaceName)
+                                </td>
+                                <td>
+                                    <a class="btn btn-success" asp-action="Edit" asp-route-id="@item.TransferRouteId"><i class="fa fa-pencil"></i> @_localizationService.Get("Edit")</a>
+                                    <a class="btn btn-danger delete-button" asp-area="Transfer" asp-controller="TransferRoute" asp-action="Delete"
+                                       asp-route-id="@item.TransferRouteId"><i class="fa fa-trash-o"></i> @_localizationService.Get("Delete")</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageLevelPlugins {
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/select2/select2.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/media/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/extensions/TableTools/js/dataTables.tableTools.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/extensions/ColReorder/js/dataTables.colReorder.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/extensions/Scroller/js/dataTables.scroller.min.js"></script>
+    <script type="text/javascript" src="~/Themes/conquer20/assets/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js"></script>
+    <!-- END PAGE LEVEL PLUGINS -->
+}
+
+@section PageLevelScripts {
+    <script>
+        $(document).ready(function () {
+            Custom.loadDataTableDefaults();
+            var table = $('#tablo01');
+            table.DataTable();
+        });
+    </script>
+}

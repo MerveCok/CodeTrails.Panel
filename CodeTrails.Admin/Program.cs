@@ -1,26 +1,26 @@
 using AutoMapper;
-using Bidy.Admin.Services.LanguageService;
+using CodeTrails;
+using CodeTrails.Admin.Services.LanguageService;
 using CodeTrails.Business.Abstract;
+using CodeTrails.Business.Abstract.Transfer;
 using CodeTrails.Business.Concrete;
-using CodeTrails.Core.Languages.Seo;
+using CodeTrails.Business.Concrete.Transfer;
+using CodeTrails.Business.Mapper;
 using CodeTrails.Core.Languages;
-using CodeTrails.CustomMiddlewares;
+using CodeTrails.Core.Languages.Seo;
 using CodeTrails.DataAccess.Abstract;
+using CodeTrails.DataAccess.Abstract.Transfer;
 using CodeTrails.DataAccess.Concrete;
+using CodeTrails.DataAccess.Concrete.Transfer;
 using CodeTrails.Entities;
 using CodeTrails.Languages;
 using CodeTrails.Models.Identity;
-using CodeTrails.Services.LanguageService;
-using CodeTrails.Services;
-using CodeTrails;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System.Globalization;
-using CodeTrails.Business.Mapper;
-using CodeTrails.DataAccess.Abstract.Transfer;
 
 var builder = WebApplication.CreateBuilder(args);
 var keysFolder = Path.Combine(builder.Environment.ContentRootPath, "Keys");
@@ -38,28 +38,7 @@ builder.Services.AddSingleton(cfg => cfg.GetRequiredService<IOptions<AppSettings
 
 builder.Services.AddMemoryCache();
 
-//builder.Services.AddIdentity<CustomUser, CustomRole>(options => options.SignIn.RequireConfirmedAccount = false)
-//    .AddDefaultTokenProviders().AddEntityFrameworkStores<MerAppDbContext>();
-//builder.Services.Configure<IdentityOptions>(options =>
-//{
-//    // Password settings.
-//    options.Password.RequireDigit = false;
-//    options.Password.RequireLowercase = false;
-//    options.Password.RequireNonAlphanumeric = false;
-//    options.Password.RequireUppercase = false;
-//    options.Password.RequiredLength = 6;
-//    options.Password.RequiredUniqueChars = 1;
 
-//    // Lockout settings.
-//    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(0);
-//    options.Lockout.MaxFailedAccessAttempts = 5;
-//    options.Lockout.AllowedForNewUsers = false;
-
-//    // User settings.
-//    options.User.AllowedUserNameCharacters =
-//        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
-//    options.User.RequireUniqueEmail = false;
-//});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -91,10 +70,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-//// DataProtection
-//builder.Services.AddDataProtection()
-//    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "DataProtection")));
-
 // DbContext ve Identity Ayarlarý
 builder.Services.AddDbContext<MerAppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DbEntities")));
@@ -112,10 +87,32 @@ builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
 })
     .AddEntityFrameworkStores<CustomIdentityDbContext>()
     .AddDefaultTokenProviders();
+//builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options => options.SignIn.RequireConfirmedAccount = false)
+//    .AddDefaultTokenProviders().AddEntityFrameworkStores<MerAppDbContext>();
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    // Password settings.
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequiredLength = 6;
+    options.Password.RequiredUniqueChars = 1;
+
+    // Lockout settings.
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(0);
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.AllowedForNewUsers = false;
+
+    // User settings.
+    options.User.AllowedUserNameCharacters =
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
+    options.User.RequireUniqueEmail = false;
+});
 builder.Services.AddSingleton<IConfigurationSettingsService, ConfigurationSettingsService>();
 builder.Services.AddScoped<IActiveLanguageService, ActiveLanguageService>();
 builder.Services.AddScoped<ISeoService, SeoService>();
-builder.Services.AddScoped<ILanguageService, LanguageServiceImpl>();
+builder.Services.AddScoped<ILanguageService, LanguageService>();
 builder.Services.AddScoped<ILocalizationService, LocalizationManager>();
 builder.Services.AddScoped<ISeoManager, SeoManager>();
 builder.Services.AddScoped<ISeoDal, EfSeoDal>();
@@ -145,6 +142,14 @@ builder.Services.AddScoped<IVehicleService, VehicleManager>();
 builder.Services.AddScoped<IVehicleDal, EfVehicleDal>();
 builder.Services.AddScoped<IVehiclesOfDriversService, VehicleOfDriversManager>();
 builder.Services.AddScoped<IVehicleOfDriversDal, EfVehicleOfDriversDal>();
+builder.Services.AddScoped<ICurrencyService, CurrencyManager>();
+builder.Services.AddScoped<ICurrencyDal, EfCurrencyDal>();
+builder.Services.AddScoped<ITransferPriceListService, TransferPriceListManager>();
+builder.Services.AddScoped<ITransferPriceListDal, EfTransferPriceListDal>();
+builder.Services.AddScoped<ITransferPriceService, TransferPriceManager>();
+builder.Services.AddScoped<ITransferPriceDal, EfTransferPriceDal>();
+builder.Services.AddScoped<ITransferRouteService, TransferRouteManager>();
+builder.Services.AddScoped<ITransferRouteDal, EfTransferRouteDal>();
 
 builder.Services.AddAuthentication();
 

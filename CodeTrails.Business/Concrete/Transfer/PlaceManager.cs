@@ -42,13 +42,21 @@ namespace CodeTrails.Business.Concrete
             return new SuccessDataResult<Place>(place);
         }
 
-        public IDataResult<List<PlacesModel>> GetAll(List<Entities.Language> languages)
+        public IDataResult<List<PlacesModel>> GetAll(List<Language> languages)
         {
             var places = _placeDal.GetAll(languages);
             if (places == null || !places.Any())
                 return new ErrorDataResult<List<PlacesModel>>("Kayıt bulunamadı!");
 
             return new SuccessDataResult<List<PlacesModel>>(places);
+        }
+        public IDataResult<List<PlaceTranslation>> GetAllPlaceTranslation()
+        {
+            var places = _placeDal.GetAllPlaceTranslation();
+            if (places == null || !places.Any())
+                return new ErrorDataResult<List<PlaceTranslation>>("Kayıt bulunamadı!");
+
+            return new SuccessDataResult<List<PlaceTranslation>>(places);
         }
 
         public IDataResult<List<SelectListItem>> GetPlaceSelectList(int langId)

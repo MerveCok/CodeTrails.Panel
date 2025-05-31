@@ -13,5 +13,6 @@ namespace CodeTrails.DataAccess.Abstract
         void Update (PlaceTranslation PlaceTranslation);
         void Delete (int Id);
         List<SelectListItem> GetAll(int langId);
+        List<PlaceTranslation> GetAllPlaceTranslation();
     }
 }

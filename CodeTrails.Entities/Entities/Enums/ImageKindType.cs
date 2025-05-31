@@ -15,10 +15,13 @@ namespace CodeTrails.Entities.Enums
         //Transfer
         Place = 4,//101,
         Vehicle =5,// 102,
-        //Tour
+        SectionDarkImages=6,
+        SectionLightImages=8,
+		//Tour
 
-        //Commerce
-        Products = 301,
+		//Commerce
+		Products = 301,
+       
     }   public enum ImageKindType1
     {
         HomeSlider = 7,

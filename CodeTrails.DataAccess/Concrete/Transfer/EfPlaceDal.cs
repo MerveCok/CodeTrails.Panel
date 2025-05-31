@@ -90,6 +90,14 @@ namespace CodeTrails.DataAccess.Concrete
                  .ToList();
             return model;
         }
+        public List<PlaceTranslation> GetAllPlaceTranslation()
+        {
+            var model = _context.PlaceTranslations
+                 .Include(k=>k.Place)
+                    .Where(x => x.Place.PlaceTypeId == PlaceType.City)
+                 .ToList();
+            return model;
+        }
 
         public PlaceTranslation GetTranslation(int Id, int LangId)
         {

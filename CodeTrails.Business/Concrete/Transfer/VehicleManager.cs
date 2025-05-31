@@ -50,6 +50,14 @@ namespace CodeTrails.Business.Concrete
 
             return new SuccessDataResult<List<VehicleModel>>(vehicles);
         }
+        public IDataResult<List<Vehicle>> GetAllVehicle()
+        {
+            var vehicles = _vehicleDal.GetAllVehicle();
+            if (vehicles == null || !vehicles.Any())
+                return new ErrorDataResult<List<Vehicle>>("Kayıt bulunamadı!");
+
+            return new SuccessDataResult<List<Vehicle>>(vehicles);
+        }
 
         public IDataResult<List<SelectListItem>> GetVehicleSelectList(int langId)
         {

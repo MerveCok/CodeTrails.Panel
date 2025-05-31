@@ -1,8 +1,7 @@
-﻿using System.Collections.Generic;
-using CodeTrails.Entities;
+﻿using CodeTrails.Entities;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace CodeTrails.Services.LanguageService
+namespace CodeTrails.Admin.Services.LanguageService
 {
     public interface ILanguageService
     {

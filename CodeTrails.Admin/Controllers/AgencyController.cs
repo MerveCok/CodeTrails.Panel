@@ -1,20 +1,14 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
+﻿using CodeTrails.Admin.Services.LanguageService;
+using CodeTrails.Business.Abstract;
+using CodeTrails.Entities;
+using CodeTrails.Entities.Enums;
+using CodeTrails.Entities.Models;
+using CodeTrails.Models.Identity;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using Microsoft.AspNetCore.Identity;
-using CodeTrails.Entities;
-using CodeTrails.Services.LanguageService;
-using CodeTrails.Models.Identity;
-using CodeTrails.Entities.Enums;
-using CodeTrails.Entities.Models;
-using CodeTrails.Business.Abstract;
 
 namespace CodeTrails.Controllers
 {

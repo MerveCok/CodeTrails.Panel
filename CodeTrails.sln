@@ -1,19 +1,21 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35521.163 d17.12
+VisualStudioVersion = 17.12.35521.163
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrails.Entities", "CodeTrails.Entities\CodeTrails.Entities.csproj", "{668B732E-8D6C-404F-89B2-5AA7814D180A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CodeTrails.Entities", "CodeTrails.Entities\CodeTrails.Entities.csproj", "{668B732E-8D6C-404F-89B2-5AA7814D180A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrails.DataAccess", "CodeTrails.DataAccess\CodeTrails.DataAccess.csproj", "{BF0143EE-D5C4-4D5A-A06F-67D5D9B3A79D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CodeTrails.DataAccess", "CodeTrails.DataAccess\CodeTrails.DataAccess.csproj", "{BF0143EE-D5C4-4D5A-A06F-67D5D9B3A79D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrails.Business", "CodeTrails.Business\CodeTrails.Business.csproj", "{A30573F9-F849-422E-956B-FA060F00CD95}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CodeTrails.Business", "CodeTrails.Business\CodeTrails.Business.csproj", "{A30573F9-F849-422E-956B-FA060F00CD95}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrails.Core", "CodeTrails.Core\CodeTrails.Core.csproj", "{0EC72879-4F5E-4C63-B3D3-808994910677}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CodeTrails.Core", "CodeTrails.Core\CodeTrails.Core.csproj", "{0EC72879-4F5E-4C63-B3D3-808994910677}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrails.Core.Languages", "CodeTrails.Core.Languages\CodeTrails.Core.Languages.csproj", "{DE2F791A-C43C-4F65-A442-F1616B3BCB6A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CodeTrails.Core.Languages", "CodeTrails.Core.Languages\CodeTrails.Core.Languages.csproj", "{DE2F791A-C43C-4F65-A442-F1616B3BCB6A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrails.Admin", "CodeTrails.Admin\CodeTrails.Admin.csproj", "{C1E47EBA-EB42-49F1-B64A-1478DD7DAE7B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CodeTrails.Admin", "CodeTrails.Admin\CodeTrails.Admin.csproj", "{C1E47EBA-EB42-49F1-B64A-1478DD7DAE7B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeTrailWebApp", "CodeTrailWebApp\CodeTrailWebApp.csproj", "{806CA354-0E74-4650-8353-332E55057B7D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,8 +47,15 @@ Global
 		{C1E47EBA-EB42-49F1-B64A-1478DD7DAE7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C1E47EBA-EB42-49F1-B64A-1478DD7DAE7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C1E47EBA-EB42-49F1-B64A-1478DD7DAE7B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{806CA354-0E74-4650-8353-332E55057B7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{806CA354-0E74-4650-8353-332E55057B7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{806CA354-0E74-4650-8353-332E55057B7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{806CA354-0E74-4650-8353-332E55057B7D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E281B785-154E-45E3-8C9D-E6644F980AE8}
 	EndGlobalSection
 EndGlobal

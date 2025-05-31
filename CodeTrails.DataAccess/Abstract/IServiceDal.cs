@@ -8,6 +8,7 @@ namespace CodeTrails.DataAccess.Abstract
     public interface IServiceDal
     {
         List<ServicesModel> GetAll(List<Language> languages);
+        List<Service> GetAll(int languageId);
         Service Find(int Id);
         ServiceTranslation GetTranslation(int Id, int LangId);
         void Add(ServiceTranslation ServiceTranslation, string Path);

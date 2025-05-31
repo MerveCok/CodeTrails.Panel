@@ -32,12 +32,17 @@ namespace CodeTrails.Business.Concrete
             return new SuccessDataResult<Service>(_serviceDal.Find(Id));
         }
 
-        public IDataResult<List<ServicesModel>> GetAll(List<Entities.Language> languages)
+        public IDataResult<List<ServicesModel>> GetAll(List<Language> languages)
         {
             return new SuccessDataResult<List<ServicesModel>>(_serviceDal.GetAll(languages));
         }
 
-        public IDataResult<ServiceTranslation> GetTranslation(int Id, int LangId)
+		public IDataResult<List<Service>> GetAll(int languageId)
+		{
+			return new SuccessDataResult<List<Service>>(_serviceDal.GetAll(languageId));
+		}
+
+		public IDataResult<ServiceTranslation> GetTranslation(int Id, int LangId)
         {
             return new SuccessDataResult<ServiceTranslation>(_serviceDal.GetTranslation(Id,LangId));
         }

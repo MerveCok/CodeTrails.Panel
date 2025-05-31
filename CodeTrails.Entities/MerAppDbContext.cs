@@ -2,9 +2,6 @@
 using CodeTrails.Entities.ReservationEntities;
 using CodeTrails.Entities.TransferEntities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
 
 namespace CodeTrails.Entities
 {
@@ -72,6 +69,8 @@ namespace CodeTrails.Entities
         public virtual DbSet<ReservationItemSupplier> ReservationItemsSuppliers { get; set; }
         public virtual DbSet<ReservationPassenger> ReservationPassengers { get; set; }
         public virtual DbSet<ReservationItemCancellation> ReservationItemCancellations { get; set; }
+        public virtual DbSet<UserTransferPriceList> UserTransferPriceLists { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
