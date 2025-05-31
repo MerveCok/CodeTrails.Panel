@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace Bidy.Admin.Areas.Cms.Controllers
+namespace CodeTrails.Areas.Cms.Controllers
 {
     [Authorize(Roles = "Administrator")]
     [Area("Cms")]
