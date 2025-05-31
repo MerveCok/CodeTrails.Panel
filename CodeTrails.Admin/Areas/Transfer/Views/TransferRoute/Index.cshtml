@@ -13,45 +13,45 @@
             <div class="portlet-title">
                 <div class="caption">
                     <i class="fa fa-user"></i>@ViewBag.PageTitleSmall
-                </div>
+            </div>
                 <div class="actions">
                     <a href="@Url.Action("Create")" class="btn btn-default btn-sm">
                         <i class="fa fa-pencil"></i> @_localizationService.Get("Add")
-                    </a>
-                </div>
+                </a>
             </div>
+        </div>
             <div class="portlet-body">
                 <table class="table table-striped table-bordered table-hover" id="tablo01">
-                    <thead>
+                        <thead>
                         <tr>
                             <th>@Html.DisplayNameFor(model => model.FromPlaceName)</th>
                             <th>@Html.DisplayNameFor(model => model.ToPlaceName)</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
                                     @Html.DisplayFor(modelItem => item.FromPlaceName)
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
                                     @Html.DisplayFor(modelItem => item.ToPlaceName)
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
                                     <a class="btn btn-success" asp-action="Edit" asp-route-id="@item.TransferRouteId"><i class="fa fa-pencil"></i> @_localizationService.Get("Edit")</a>
                                     <a class="btn btn-danger delete-button" asp-area="Transfer" asp-controller="TransferRoute" asp-action="Delete"
                                        asp-route-id="@item.TransferRouteId"><i class="fa fa-trash-o"></i> @_localizationService.Get("Delete")</a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
 @section PageLevelPlugins {
     <!-- BEGIN PAGE LEVEL PLUGINS -->
@@ -73,3 +73,4 @@
         });
     </script>
 }
+

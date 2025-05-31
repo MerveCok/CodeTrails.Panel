@@ -1,0 +1,144 @@
+﻿@using CodeTrails.Admin
+@model CodeTrails.Entities.TransferEntities.TransferRoute
+@{
+    ViewBag.PlaceTitleMain = "TransferRoutes";
+    ViewBag.PlaceTitleSmall = "Translator";
+    ViewBag.Title = ViewBag.PlaceTitleSmall + " " + ViewBag.PlaceTitleMain;
+}
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Place title-->
+            <div class="Place-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="Place-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PlaceTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PlaceTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PlaceTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
+            </div>
+            <!--end::Place title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" href="@Routes.Transfer.TransferRoutesUpdate">
+                            <!-- BEGIN FORM-->
+                            @Html.AntiForgeryToken()
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(model => model.TransferRouteId)
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.FromPlaceId, _localizationService.Get("FromPlace"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.DropDownListFor(x => x.FromPlaceId, (SelectList)ViewBag.Places, htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.FromPlaceId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.ToPlaceId, _localizationService.Get("ToPlace"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.DropDownListFor(x => x.ToPlaceId, (SelectList)ViewBag.Places, htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ToPlaceId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DistanceInKm, _localizationService.Get("DistanceInKm"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DistanceInKm, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DistanceInKm, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DurationDay, _localizationService.Get("DurationDay"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DurationDay, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DurationDay, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DurationHour, _localizationService.Get("DurationHour"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DurationHour, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DurationHour, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.DurationMinute, _localizationService.Get("DurationMinute"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.DurationMinute, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DurationMinute, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                <div class="checkbox-list">
+                                    <div class="checkbox-item">
+                                        @Html.CheckBoxFor(model => model.IsPopular)
+                                        @Html.LabelFor(model => model.IsPopular, _localizationService.Get("IsPopular"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                        @Html.ValidationMessageFor(model => model.IsPopular, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fv-row mb-3">
+                                <div class="checkbox-list">
+                                    <div class="checkbox-item">
+                                        @Html.CheckBoxFor(model => model.IsSyncronizedWithReturnRoute)
+                                        @Html.LabelFor(model => model.IsSyncronizedWithReturnRoute, _localizationService.Get("IsSyncronizedWithReturnRoute"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                        @Html.ValidationMessageFor(model => model.IsSyncronizedWithReturnRoute, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.OrderId, _localizationService.Get("OrderId"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.OrderId, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OrderId, "", new { @class = "text-danger" })
+                            </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts {
+
+}
+
+@section PageLevelPlugins {
+
+}
+
+

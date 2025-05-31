@@ -37,8 +37,17 @@ namespace CodeTrails.Business.Concrete
 
         public IDataResult<VehicleOfDrivers> GetById(int id)
         {
+            var vehicleOfDrivers=_vehiclesOfDriversDal.Get(u => u.DriverId == id);
+            if (vehicleOfDrivers is null)
+            {
+                return new ErrorDataResult<VehicleOfDrivers>();
+            }
             return new SuccessDataResult<VehicleOfDrivers>(_vehiclesOfDriversDal.Get(u => u.DriverId == id));
         }
+
+        public IDataResult<List<SelectListItem>> GetDriverTypes() =>
+            new SuccessDataResult<List<SelectListItem>>(
+                _vehiclesOfDriversDal.GetDriverTypes());
 
         public IResult Update(VehicleOfDrivers vehiclesOfDrivers)
         {

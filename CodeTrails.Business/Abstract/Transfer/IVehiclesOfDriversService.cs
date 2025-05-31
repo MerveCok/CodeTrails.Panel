@@ -8,10 +8,11 @@ namespace CodeTrails.Business.Abstract
 {
     public interface IVehiclesOfDriversService
     {
-        IResult Add(VehicleOfDrivers seo);
-        IResult Update(VehicleOfDrivers seo);
-        IResult Delete(VehicleOfDrivers seo);
+        IResult Add(VehicleOfDrivers vehicleOfDrivers);
+        IResult Update(VehicleOfDrivers vehicleOfDrivers);
+        IResult Delete(VehicleOfDrivers vehicleOfDrivers);
         IDataResult<List<VehicleOfDrivers>> GetAll();
         IDataResult<VehicleOfDrivers> GetById(int id);
+        IDataResult<List<SelectListItem>> GetDriverTypes();
     }
 }

@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CodeTrails.Areas.Transfer.Controllers
 {
     [Authorize(Roles = "Administrator")]
+    [Area("Transfer")]
     public class TransferRouteController : AdminsController
     {
         private readonly ITransferRouteService _transferRouteService;
@@ -52,7 +53,7 @@ namespace CodeTrails.Areas.Transfer.Controllers
 
         [HttpGet(Routes.Transfer.TransferRouteUpdate)]
         public ActionResult Edit(int? id)
-        {
+            {
             ViewBag.Places = _placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId)
                 .Select(x => new SelectListItem { Value = x.PlaceId.ToString(), Text = x.Name });
             if (id == null)
@@ -67,14 +68,14 @@ namespace CodeTrails.Areas.Transfer.Controllers
             var returnTransfer = _transferRouteService.GetAllRoute().Data.FirstOrDefault(x => x.FromPlaceId == transfer.ToPlaceId && x.ToPlaceId == transfer.FromPlaceId);
             ViewBag.CreateReturnRoute = returnTransfer == null ? false : true;
             return View(transfer);
-        }
+            }
 
         // POST: Admin/Transfer/Edit/5
 
         [HttpPost(Routes.Transfer.TransferRouteUpdate)]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(TransferRoute transfer)
-        {
+            {
             if (ModelState.IsValid)
             {
                _transferRouteService.Update(transfer);
@@ -90,7 +91,7 @@ namespace CodeTrails.Areas.Transfer.Controllers
         {
             //var json = new JsonModel();
             return Json(_transferRouteService.Delete(id).Data);
-                
+
         }
     }
 }

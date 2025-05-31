@@ -1,5 +1,133 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using CodeTrails.Admin
+@model CodeTrails.Entities.TransferEntities.VehicleOfDrivers
+
 @{
+    ViewBag.PlaceTitleMain = "VehicleOfDrivers";
+    ViewBag.PlaceTitleSmall = "Translator";
+    ViewBag.Title = ViewBag.PlaceTitleSmall + " " + ViewBag.PlaceTitleMain;
+}
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+            <!--begin::Place title-->
+            <div class="Place-title d-flex flex-column justify-content-center flex-wrap me-3">
+                <!--begin::Title-->
+                <h1 class="Place-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@ViewBag.PlaceTitleSmall</h1>
+                <!--end::Title-->
+                <!--begin::Breadcrumb-->
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">
+                        <a href="index-1.html" class="text-muted text-hover-primary">@ViewBag.PlaceTitleMain</a>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item">
+                        <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                    </li>
+                    <!--end::Item-->
+                    <!--begin::Item-->
+                    <li class="breadcrumb-item text-muted">@ViewBag.PlaceTitleSmall - @Html.ActionLink("BackToList", "Index")</li>
+                    <!--end::Item-->
+                </ul>
+                <!--end::Breadcrumb-->
+            </div>
+            <!--end::Place title-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Row-->
+            <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+                <!--BEGIN FORM-->
+                <!--begin::Contacts-->
+                <div class="card card-flush h-lg-100" id="kt_contacts_main">
+                    <!--begin::Card body-->
+                    <div class="card-body pt-5">
+                        <!-- BEGIN FORM-->
+                        <form id="kt_ecommerce_settings_general_form" class="form" method="post" href="@Routes.Transfer.VehicleOfDriversUpdate">
+                            <!-- BEGIN FORM-->
+                            @Html.AntiForgeryToken()
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(model => model.DriverId)
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.TypeOfDriver, _localizationService.Get("TypeOfDriver"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.DropDownListFor(x => x.TypeOfDriver, (SelectList)ViewBag.DriverTypes, htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.TypeOfDriver, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Name, _localizationService.Get("Name"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Surname, _localizationService.Get("Surname"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Surname, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Surname, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.TCKN, _localizationService.Get("TCKN"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.TCKN, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TCKN, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Phone, _localizationService.Get("Phone"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Address, _localizationService.Get("Adress"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Country, _localizationService.Get("Country"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                @Html.EditorFor(model => model.Country, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Country, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="fv-row mb-3">
+                                @Html.LabelFor(model => model.Gender, _localizationService.Get("TypeOfDriver"), htmlAttributes: new { @class = "fs-6 fw-semibold form-label mt-3" })
+                                <select class="form-control" asp-for="Gender">
+                                    <option value="K">KADIN</option>
+                                    <option value="E">ERKEK</option>
+                                </select>
+                                @Html.ValidationMessageFor(model => model.Gender, "", new { @class = "text-danger" })
+                            </div>
+                            <!--begin::Separator-->
+                            <div class="separator mb-6"></div>
+                            <!--end::Separator-->
+                            <!--begin::Action buttons-->
+                            <div class="d-flex justify-content-end">
+                                <!--begin::Button-->
+                                <button type="submit" class="btn btn-primary">
+                                    Submit
+                                    <span class="indicator-progress">
+                                        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                                <a class="btn btn-light me-3" role="button" href="@Url.Action("Index")">Cancel</a>
+                                <!--end::Button-->
+                            </div>
+                            <!--end::Action buttons-->
+                        </form>
+                        <!-- END FORM-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section PageLevelScripts {
+
+}
+
+@section PageLevelPlugins {
+
 }
