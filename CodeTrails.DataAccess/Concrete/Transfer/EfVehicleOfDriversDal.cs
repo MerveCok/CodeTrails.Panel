@@ -17,6 +17,11 @@ namespace CodeTrails.DataAccess.Concrete
         {
             _context = context;
         }
+
+        public IQueryable<DriversType> GetTypes(int languageId)
+        {
+            return _context.DriversType.Where(k=>k.LanguageId==languageId);
+        }
     }
 }
 

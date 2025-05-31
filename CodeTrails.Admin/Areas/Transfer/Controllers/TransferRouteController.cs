@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CodeTrails.Areas.Transfer.Controllers
 {
     [Authorize(Roles = "Administrator")]
+    [Area("Transfer")]
     public class TransferRouteController : AdminsController
     {
         private readonly ITransferRouteService _transferRouteService;
@@ -28,13 +29,16 @@ namespace CodeTrails.Areas.Transfer.Controllers
         [HttpGet(Routes.Transfer.TransferRoute)]
         public ActionResult Index()
         {
-            return View(_transferRouteService.GetAll(SelectedLanguageId));
+            return View(_transferRouteService.GetAll(SelectedLanguageId).Data);
         }
         [HttpGet(Routes.Transfer.TransferRouteCreate)]
         public ActionResult Create()
         {
-            ViewBag.Places = _placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId)
-                .Select(x => new SelectListItem { Value = x.PlaceId.ToString(), Text = x.Name });
+            ViewBag.Places = new SelectList(_placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId).Select(item => new SelectListItem
+            {
+                Value = item.PlaceId.ToString(),
+                Text = item.Name
+            }).ToList(), "Value", "Text");
             return View();
         }
 
@@ -45,16 +49,23 @@ namespace CodeTrails.Areas.Transfer.Controllers
             var createReturnRoute = false;
             bool.TryParse(Request.Form["CreateReturnRoute"], out createReturnRoute);
             _transferRouteService.Create(transfer, createReturnRoute);
-            ViewBag.Places = _placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId)
-                .Select(x => new SelectListItem { Value = x.PlaceId.ToString(), Text = x.Name });
+            ViewBag.Places = new SelectList(_placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId).Select(item => new SelectListItem
+            {
+                Value = item.PlaceId.ToString(),
+                Text = item.Name
+            }).ToList(), "Value", "Text");
             return View(transfer);
         }
 
         [HttpGet(Routes.Transfer.TransferRouteUpdate)]
         public ActionResult Edit(int? id)
         {
-            ViewBag.Places = _placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId)
-                .Select(x => new SelectListItem { Value = x.PlaceId.ToString(), Text = x.Name });
+            ViewBag.Places = new SelectList(_placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId).Select(item => new SelectListItem
+            {
+                Value = item.PlaceId.ToString(),
+                Text = item.Name
+            }).ToList(), "Value", "Text");
+
             if (id == null)
             {
                 return BadRequest();
@@ -80,8 +91,11 @@ namespace CodeTrails.Areas.Transfer.Controllers
                _transferRouteService.Update(transfer);
                 return RedirectToAction("Index");
             }
-            ViewBag.Places = _placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId)
-                .Select(x => new SelectListItem { Value = x.PlaceId.ToString(), Text = x.Name });
+            ViewBag.Places = new SelectList(_placesService.GetAllPlaceTranslation().Data.Where(x => x.LanguageId == SelectedLanguageId).Select(item => new SelectListItem
+            {
+                Value = item.PlaceId.ToString(),
+                Text = item.Name
+            }).ToList(), "Value", "Text");
             return View(transfer);
         }
 

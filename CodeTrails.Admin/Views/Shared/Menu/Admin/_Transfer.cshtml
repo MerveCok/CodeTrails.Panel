@@ -19,20 +19,20 @@
     <!--end:Menu link-->
     <!--begin:Menu sub-->
     <div class="menu-sub menu-sub-accordion">
-        @if(ConfigurationSettings.Display_MENU_TransferList)
+        @if (ConfigurationSettings.Display_MENU_TransferList)
         {
-              <div class="menu-sub menu-sub-accordion">
-            <!--begin:Menu item-->
-            <div class="menu-item">
-                <!--begin:Menu link-->
-                <a class="menu-link" asp-area="Transfer" asp-controller="TransferSearch" asp-action="Index">
-                    <span class="menu-bullet">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title"> @_localizationService.Get("Yeni Rezervasyon")</span>
-                </a>
-                <!--end:Menu link-->
-            </div>
+            <div class="menu-sub menu-sub-accordion">
+                <!--begin:Menu item-->
+                <div class="menu-item">
+                    <!--begin:Menu link-->
+                    <a class="menu-link" asp-area="Transfer" asp-controller="TransferSearch" asp-action="Index">
+                        <span class="menu-bullet">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title"> @_localizationService.Get("Yeni Rezervasyon")</span>
+                    </a>
+                    <!--end:Menu link-->
+                </div>
             </div>
             <!--end:Menu item-->
         }
@@ -113,7 +113,6 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
@@ -126,7 +125,6 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                        
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
@@ -139,7 +137,6 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                        
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
@@ -152,7 +149,7 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                         <!--begin:Menu item-->
+                        <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
                             <a class="menu-link" href="authentication/layouts/corporate/new-password.html">
@@ -164,7 +161,7 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                           <!--begin:Menu item-->
+                        <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
                             <a class="menu-link" href="authentication/layouts/corporate/new-password.html">
@@ -176,7 +173,7 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                           <!--begin:Menu item-->
+                        <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
                             <a class="menu-link" href="authentication/layouts/corporate/new-password.html">
@@ -196,18 +193,18 @@
         }
         @if (ConfigurationSettings.Display_MENU_TransferList)
         {
-              <div class="menu-sub menu-sub-accordion">
-            <!--begin:Menu item-->
-            <div class="menu-item">
-                <!--begin:Menu link-->
-                <a class="menu-link" asp-area="Cms" asp-controller="RecentWork" asp-action="Index">
-                    <span class="menu-bullet">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title"> @_localizationService.Get("UETDS")</span>
-                </a>
-                <!--end:Menu link-->
-            </div>
+            <div class="menu-sub menu-sub-accordion">
+                <!--begin:Menu item-->
+                <div class="menu-item">
+                    <!--begin:Menu link-->
+                    <a class="menu-link" asp-area="Cms" asp-controller="RecentWork" asp-action="Index">
+                        <span class="menu-bullet">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title"> @_localizationService.Get("UETDS")</span>
+                    </a>
+                    <!--end:Menu link-->
+                </div>
             </div>
             <!--end:Menu item-->
         }
@@ -255,7 +252,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link"  asp-area="Transfer" asp-controller="Vehicle" asp-action="IndexPlate">
+                            <a class="menu-link" href="@Routes.Transfer.VehiclesOfPlates">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -267,7 +264,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link" asp href="@Routes.Transfer.VehicleOfDrivers">
+                            <a class="menu-link" href="@Routes.Transfer.VehicleOfDrivers">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -291,7 +288,7 @@
                         <!--begin:Menu item-->
                         <div class="menu-item">
                             <!--begin:Menu link-->
-                            <a class="menu-link"href="@Routes.Transfer.TransferPriceList">
+                            <a class="menu-link" href="@Routes.Transfer.TransferPriceList">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -302,14 +299,27 @@
                             <!--end:Menu link-->
                         </div>
                         <!--end:Menu item-->
-                      
+                        <!--begin:Menu item-->
+                        <div class="menu-item">
+                            <!--begin:Menu link-->
+                            <a class="menu-link" href="@Routes.Transfer.TransferWorkTypes">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">
+                                    @_localizationService.Get("TransferWorkTypes")
+                                </span>
+                            </a>
+                            <!--end:Menu link-->
+                        </div>
+                        <!--end:Menu item-->
                     </div>
                     <!--end:Menu sub-->
                 </div>
                 <!--end:Menu item-->
             </div>
         }
-     
+
 
     </div>
     <!--end:Menu sub-->

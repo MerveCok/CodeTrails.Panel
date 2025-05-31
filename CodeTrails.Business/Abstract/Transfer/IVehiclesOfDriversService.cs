@@ -13,5 +13,6 @@ namespace CodeTrails.Business.Abstract
         IResult Delete(VehicleOfDrivers seo);
         IDataResult<List<VehicleOfDrivers>> GetAll();
         IDataResult<VehicleOfDrivers> GetById(int id);
+        IDataResult<IQueryable<DriversType>> GetTypes(int languageId);
     }
 }

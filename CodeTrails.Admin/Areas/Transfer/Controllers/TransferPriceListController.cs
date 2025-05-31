@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CodeTrails.Areas.Transfer.Controllers
 {
     [Authorize(Roles = "Administrator, Supplier")]
+    [Area("Transfer")]
     public class TransferPriceListController : AdminsController
     {
         private readonly ILanguageService _languageService;

@@ -22,6 +22,12 @@
             public const string TransferPriceListUpdate = "/transfer/transfer-price-list-update";
             public const string TransferPriceListDelete = "/transfer/transfer-price-list-delete";
             public const string TransferPriceListCopy = "/transfer/transfer-price-list-copy";
+            public const string VehiclesOfPlates = "/transfer/vehicleofplates";
+            public const string VehiclesOfPlatesUpdate = "/transfer/vehicleofplates-update";
+            public const string VehiclesOfPlatesDelete = "/transfer/vehicleofplates-delete";
+            public const string TransferWorkTypes = "/transfer/work-types";
+            public const string TransferWorkTypeUpdate = "/transfer/work-type-update";
+            public const string TransferWorkTypeDelete = "/transfer/work-type-delete";
         }
     }
 }

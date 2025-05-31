@@ -13,5 +13,6 @@ namespace CodeTrails.DataAccess.Abstract.Transfer
 {
     public interface IVehicleOfDriversDal : IEntityRepository<VehicleOfDrivers>
     {
+        IQueryable<DriversType> GetTypes(int languageId);
     }
 }

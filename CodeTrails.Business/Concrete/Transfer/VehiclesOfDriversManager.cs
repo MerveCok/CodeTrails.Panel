@@ -40,6 +40,11 @@ namespace CodeTrails.Business.Concrete
             return new SuccessDataResult<VehicleOfDrivers>(_vehiclesOfDriversDal.Get(u => u.DriverId == id));
         }
 
+        public IDataResult<IQueryable<DriversType>> GetTypes(int languageId)
+        {
+            return new SuccessDataResult<IQueryable<DriversType>>(_vehiclesOfDriversDal.GetTypes(languageId));
+        }
+
         public IResult Update(VehicleOfDrivers vehiclesOfDrivers)
         {
             _vehiclesOfDriversDal.Update(vehiclesOfDrivers);

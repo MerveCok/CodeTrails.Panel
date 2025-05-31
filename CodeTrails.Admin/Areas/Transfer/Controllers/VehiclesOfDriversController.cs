@@ -7,6 +7,7 @@ using CodeTrails.Models.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CodeTrails.Areas.Transfer.Controllers
 {
@@ -36,6 +37,11 @@ namespace CodeTrails.Areas.Transfer.Controllers
         [HttpGet(Routes.Transfer.VehicleOfDriversUpdate)]
         public ActionResult Translator(int? id)
         {
+            ViewBag.DriverTypes = new SelectList(_vehiclesOfDriversService.GetTypes(SelectedLanguageId).Data.Select(item => new SelectListItem
+            {
+                Value = item.TypeId.ToString(),
+                Text = item.TypeName
+            }).ToList(), "Value", "Text"); 
             if (id.HasValue)
             {
                 var translationResult = _vehiclesOfDriversService.GetById(id.Value);

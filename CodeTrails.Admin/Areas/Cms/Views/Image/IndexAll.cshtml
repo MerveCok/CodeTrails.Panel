@@ -15,7 +15,7 @@
                     <i class="fa fa-user"></i>@ViewBag.PageTitleSmall
                 </div>
                 <div class="actions">
-                    <a href="@Url.Action("Create")" class="btn btn-default btn-sm">
+                    <a href="@Url.Action("Translator")" class="btn btn-default btn-sm">
                         <i class="fa fa-pencil"></i> Add
                     </a>
                 </div>
@@ -36,7 +36,7 @@
                                 <th>
                                     @Html.DisplayNameFor(model => model.ModuleContentId)
                             </th>*@ 
-                                @*
+                            @*
                                 <th>
                                     @Html.DisplayNameFor(model => model.IsExternal)
                                 </th>
@@ -80,7 +80,7 @@
                                     <td>
                                         @Html.DisplayFor(modelItem => item.ModuleContentId)
                                     </td>
-                                   
+
                                     <td>
                                         @Html.DisplayFor(modelItem => item.IsExternal)
                                     </td>
@@ -109,7 +109,7 @@
                                             }
                                     </td>*@
                                 <td>
-                                    <a class="btn btn-success" role="button" href="@Url.Action("Edit", new { id=item.ImageId })"><i class="fa fa-pencil"></i> Edit</a>
+                                    <a class="btn btn-success" role="button" href="@Url.Action("Translator", new { id=item.ImageId })"><i class="fa fa-pencil"></i> Edit</a>
                                     <a class="btn btn-danger" role="button" href="@Url.Action("Delete", new { id=item.ImageId })"><i class="fa fa-trash-o"></i> Delete</a>
                                 </td>
                             </tr>
@@ -120,10 +120,10 @@
         </div>
     </div>
 </div>
-@section PageLevelPlugins{
+@section PageLevelPlugins {
 }
 
-@section PageLevelScripts{
+@section PageLevelScripts {
     <script>
         $(document).ready(function () {
             Custom.loadDataTableDefaults();
