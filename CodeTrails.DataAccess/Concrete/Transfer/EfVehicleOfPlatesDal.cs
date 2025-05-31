@@ -1,4 +1,4 @@
-﻿using CodeTrails.DataAccess.Abstract;
+using CodeTrails.DataAccess.Abstract;
 using CodeTrails.Entities;
 using CodeTrails.Entities.TransferEntities;
 using CodeTrails.Entities.Enums;

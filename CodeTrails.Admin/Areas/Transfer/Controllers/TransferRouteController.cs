@@ -1,4 +1,4 @@
-﻿using CodeTrails.Admin;
+using CodeTrails.Admin;
 using CodeTrails.Admin.Services.LanguageService;
 using CodeTrails.Business.Abstract;
 using CodeTrails.Business.Abstract.Transfer;

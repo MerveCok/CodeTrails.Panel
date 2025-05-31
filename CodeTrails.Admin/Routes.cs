@@ -1,4 +1,4 @@
-﻿namespace CodeTrails.Admin
+namespace CodeTrails.Admin
 {
     public static class Routes
     {

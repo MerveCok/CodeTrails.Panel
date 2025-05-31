@@ -1,4 +1,4 @@
-﻿using CodeTrails.Business.Abstract;
+using CodeTrails.Business.Abstract;
 using CodeTrails.Core.Utilities.Results;
 using CodeTrails.DataAccess.Abstract;
 using CodeTrails.DataAccess.Abstract.Transfer;

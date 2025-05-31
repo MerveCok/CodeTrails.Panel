@@ -1,4 +1,4 @@
-﻿using CodeTrails.Entities.Models;
+using CodeTrails.Entities.Models;
 using CodeTrails.Entities.TransferEntities;
 using CodeTrails.Entities;
 using System;
